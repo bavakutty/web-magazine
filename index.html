@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ബുക്ക് ടോക്ക് കേരള (BookTalk Kerala) | ഒരു മാധ്യമ പഠനകേന്ദ്രം പ്രസിദ്ധീകരണം</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts optimized for Malayalam & Editorial Serif/Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manjari:wght@400;700&family=Noto+Serif+Malayalam:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#FAF7F2',
+              200: '#F3EDE2',
+              300: '#E5DCCB',
+            },
+            charcoal: {
+              800: '#222222',
+              900: '#141414',
+            },
+            crimson: {
+              600: '#C8102E',
+              700: '#A30B24',
+              800: '#80081B',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Manjari', 'sans-serif'],
+            serif: ['"Noto Serif Malayalam"', '"Playfair Display"', 'serif'],
+            malayalam: ['"Noto Serif Malayalam"', 'Manjari', 'serif'],
+            display: ['"Playfair Display"', '"Noto Serif Malayalam"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Base Editorial Styling & Malayalam Typography Optimization */
+    body {
+      background-color: #FAF7F2;
+      color: #141414;
+      font-family: 'Inter', 'Manjari', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Generous line-height and letter spacing for Malayalam vowel signs & conjuncts */
+    .ml-heading {
+      font-family: 'Noto Serif Malayalam', serif;
+      line-height: 1.48;
+      letter-spacing: -0.01em;
+    }
+
+    .ml-body {
+      font-family: 'Noto Serif Malayalam', 'Manjari', serif;
+      line-height: 1.95;
+      letter-spacing: 0.01em;
+    }
+
+    .ml-excerpt {
+      font-family: 'Manjari', 'Noto Serif Malayalam', sans-serif;
+      line-height: 1.88;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3EDE2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C8102E;
+      border-radius: 9999px;
+    }
+
+    /* Subtle Editorial Rule */
+    .editorial-divider {
+      border-top: 2px solid #141414;
+      border-bottom: 1px solid #141414;
+      height: 5px;
+    }
+
+    /* Modal Backdrop Animation */
+    .modal-fade {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hide scrollbar for category bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-cream-100 text-charcoal-900 selection:bg-crimson-600 selection:text-white">
+
+  <!-- Top Utility Bar: Publisher Tagline, Live Visitor Counter & Editor Login -->
+  <div class="bg-charcoal-900 text-cream-100 text-xs sm:text-sm border-b border-charcoal-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 text-cream-200 font-medium">
+          <span class="w-2 h-2 rounded-full bg-crimson-600 animate-pulse"></span>
+          <span>തിരുവനന്തപുരം • 1997 മുതൽ സാംസ്കാരിക-സാഹിത്യ-മാധ്യമ രംഗത്ത്</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-4 ml-auto">
+        <!-- Live Visitor Counter Badge -->
+        <div class="flex items-center gap-1.5 bg-charcoal-800 px-3 py-1 rounded-full border border-white/10" title="ആകെ സന്ദർശകർ / Total Magazine Visitors">
+          <i data-lucide="eye" class="w-3.5 h-3.5 text-crimson-600"></i>
+          <span class="text-cream-200 text-xs">സന്ദർശകർ:</span>
+          <span id="visitor-count" class="font-bold text-white tracking-wider">1,428</span>
+        </div>
+
+        <!-- Editor Login / Studio Trigger -->
+        <button id="editor-auth-btn" onclick="handleEditorButtonClick()" class="inline-flex items-center gap-1.5 bg-crimson-600 hover:bg-crimson-700 text-white font-medium px-3 py-1 rounded-full transition shadow-sm text-xs cursor-pointer">
+          <i data-lucide="lock" class="w-3.5 h-3.5" id="editor-lock-icon"></i>
+          <span id="editor-btn-label">Editor Login</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Masthead Header -->
+  <header class="bg-cream-50 border-b border-cream-300 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Brand Identity Row -->
+      <div class="py-4 sm:py-5 flex flex-col xl:flex-row items-center justify-between gap-4">
+        <a href="#" onclick="resetToHome(event)" class="flex items-center gap-3.5 sm:gap-4 group text-center sm:text-left">
+          <!-- Custom Editorial Emblem SVG -->
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-charcoal-900 border-2 border-crimson-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
+            <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Open Book Pages -->
+              <path d="M8 13C8 11.8954 8.89543 11 10 11H21C22.6569 11 24 12.3431 24 14V36C24 34.3431 22.6569 33 21 33H10C8.89543 33 8 32.1046 8 31V13Z" fill="#FAF7F2"/>
+              <path d="M40 13C40 11.8954 39.1046 11 38 11H27C25.3431 11 24 12.3431 24 14V36C24 34.3431 25.3431 33 27 33H38C39.1046 33 40 32.1046 40 31V13Z" fill="#FAF7F2"/>
+              <!-- Crimson Bookmark & Quill Accent -->
+              <path d="M27 11H32V23L29.5 20.8L27 23V11Z" fill="#C8102E"/>
+              <path d="M12 17H20M12 22H20M12 27H18" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+              <path d="M28 27H36" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+              <!-- Microphone / Talk Wave Circle -->
+              <circle cx="36" cy="34" r="7" fill="#C8102E" stroke="#141414" stroke-width="2"/>
+              <path d="M34 34H38M36 32V36" stroke="#FAF7F2" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <h1 class="ml-heading text-xl sm:text-2xl lg:text-3xl font-bold text-charcoal-900 tracking-tight">
+                ബുക്ക് ടോക്ക് കേരള
+              </h1>
+              <span class="font-display text-lg sm:text-xl lg:text-2xl font-bold text-crimson-600">
+                (BookTalk Kerala)
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm font-medium text-charcoal-800/80 mt-0.5 tracking-wide">
+              ഒരു മാധ്യമ പഠനകേന്ദ്രം പ്രസിദ്ധീകരണം
+            </p>
+          </div>
+        </a>
+
+        <!-- Navigation Menu -->
+        <nav class="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5">
+          <a href="#featured-story-section" class="px-2.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-charcoal-900 hover:bg-cream-200 transition">
+            Featured
+          </a>
+          <a href="#articles-section" onclick="filterByCategory('എല്ലാം')" class="px-2.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-charcoal-900 hover:bg-cream-200 transition">
+            ലേഖനങ്ങൾ
+          </a>
+          <a href="#news-posters-section" class="px-2.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-charcoal-900 hover:bg-cream-200 transition">
+            വാർത്തകൾ & PDF
+          </a>
+          <a href="#video-gallery-section" class="px-2.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-charcoal-900 hover:bg-cream-200 transition">
+            വീഡിയോ ഗാലറി
+          </a>
+          <a href="#about-us-section" class="px-2.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-charcoal-900 hover:bg-cream-200 transition">
+            ഞങ്ങളെക്കുറിച്ച് (About Us)
+          </a>
+          <a href="#submissions-footer" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-charcoal-900 text-cream-100 hover:bg-crimson-600 transition ml-1">
+            രചനകൾ അയക്കാൻ
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-14">
+
+    <!-- Editor Active Banner (Visible only when Editor is Logged In) -->
+    <div id="editor-toolbar-banner" class="hidden bg-charcoal-900 text-cream-100 rounded-2xl p-4 sm:p-5 border-l-4 border-crimson-600 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-crimson-600 flex items-center justify-center shrink-0">
+          <i data-lucide="pen-tool" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-base text-white">എഡിറ്റർ മോഡ് സജീവമാണ് (Editor Mode Active)</h3>
+          <p class="text-xs text-cream-200">പുതിയ രചനകൾ, വാർത്തകൾ, PDF പോസ്റ്ററുകൾ, വീഡിയോകൾ എന്നിവ പ്രസിദ്ധീകരിക്കാം.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="openStudioModal('article')" class="bg-crimson-600 hover:bg-crimson-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 transition shadow cursor-pointer">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          രചന / വാർത്ത പ്രസിദ്ധീകരിക്കുക
+        </button>
+        <button onclick="openStudioModal('poster')" class="bg-cream-100 hover:bg-white text-charcoal-900 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 transition shadow cursor-pointer">
+          <i data-lucide="file-up" class="w-4 h-4 text-crimson-600"></i>
+          PDF പോസ്റ്റർ Upload
+        </button>
+        <button onclick="openStudioModal('video')" class="bg-charcoal-800 hover:bg-black text-cream-100 border border-white/15 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 transition cursor-pointer">
+          <i data-lucide="video" class="w-4 h-4 text-crimson-600"></i>
+          വീഡിയോ Upload
+        </button>
+        <button onclick="logoutEditor()" class="text-xs text-cream-300 hover:text-white underline px-2 py-1 cursor-pointer">
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <!-- HERO SECTION: FEATURED STORY BANNER -->
+    <section id="featured-story-section" aria-label="Featured Story" class="scroll-mt-28">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 bg-crimson-600 rounded-xs"></span>
+          <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">Featured Cover Story • പ്രധാന ലേഖനം</span>
+        </div>
+        <div class="hidden sm:block editorial-divider flex-1 ml-4"></div>
+      </div>
+
+      <div id="featured-story-container" class="bg-cream-50 rounded-2xl border border-cream-300 overflow-hidden shadow-md grid grid-cols-1 lg:grid-cols-12">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- CATEGORY FILTER BAR & ARTICLES SECTION -->
+    <section id="articles-section" class="space-y-6 scroll-mt-28">
+      <div class="border-y-2 border-charcoal-900 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- Category Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0" id="category-filter-bar">
+          <!-- Buttons injected via JS: എല്ലാം, കഥ, കവിത, സിനിമ, നിരൂപണം, വിദ്യാഭ്യാസം -->
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-64 shrink-0">
+          <input
+            type="text"
+            id="article-search-input"
+            oninput="handleSearch(this.value)"
+            placeholder="ലേഖനങ്ങൾ തിരയുക..."
+            class="w-full pl-9 pr-4 py-2 bg-cream-50 border border-cream-300 rounded-xl text-sm focus:outline-none focus:border-crimson-600 text-charcoal-900"
+          />
+          <i data-lucide="search" class="w-4 h-4 text-charcoal-800/60 absolute left-3 top-2.5"></i>
+        </div>
+      </div>
+
+      <!-- Section Title & Count -->
+      <div class="flex items-center justify-between">
+        <h2 id="active-category-heading" class="ml-heading text-xl sm:text-2xl font-bold text-charcoal-900">
+          എല്ലാ രചനകളും (All Editorial Writings)
+        </h2>
+        <span id="articles-count-label" class="text-xs sm:text-sm font-medium text-charcoal-800/70 bg-cream-200 px-3 py-1 rounded-full">
+          0 ലേഖനങ്ങൾ
+        </span>
+      </div>
+
+      <!-- 3-COLUMN EDITORIAL ARTICLE GRID -->
+      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Article Cards rendered here -->
+      </div>
+    </section>
+
+    <!-- NEWS & PDF POSTERS SECTION -->
+    <section id="news-posters-section" class="pt-6 border-t-2 border-charcoal-900 space-y-6 scroll-mt-28">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">Bulletins & Posters</span>
+          <h2 class="ml-heading text-2xl sm:text-3xl font-bold text-charcoal-900 mt-1">
+            വാർത്തകളും PDF പോസ്റ്ററുകളും
+          </h2>
+          <p class="text-sm text-charcoal-800/80 mt-1">
+            മാധ്യമ പഠനകേന്ദ്രം അറിയിപ്പുകൾ, സാംസ്കാരിക വാർത്തകൾ, പ്രസിദ്ധീകരണ പോസ്റ്ററുകൾ
+          </p>
+        </div>
+        <button onclick="handlePublicOrEditorUpload('poster')" class="inline-flex items-center gap-2 bg-charcoal-900 hover:bg-crimson-600 text-cream-100 text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-sm self-start sm:self-auto cursor-pointer">
+          <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+          വാർത്ത / PDF പോസ്റ്റർ Upload ചെയ്യുക
+        </button>
+      </div>
+
+      <div id="posters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- News & PDF Posters rendered here -->
+      </div>
+    </section>
+
+    <!-- VIDEO GALLERY SECTION (YouTube + Mobile Camera Uploads) -->
+    <section id="video-gallery-section" class="pt-6 border-t-2 border-charcoal-900 space-y-6 scroll-mt-28">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">BookTalk Visual Media</span>
+          <h2 class="ml-heading text-2xl sm:text-3xl font-bold text-charcoal-900 mt-1">
+            വീഡിയോ ഗാലറി (Video Gallery)
+          </h2>
+          <p class="text-sm text-charcoal-800/80 mt-1">
+            മൊബൈൽ ക്യാമറ വീഡിയോകളും YouTube സംവാദങ്ങളും പുസ്തക പരിചയങ്ങളും
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a href="https://youtube.com/@ReelAndReadChannel" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-crimson-600 hover:bg-crimson-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition shadow-sm">
+            <i data-lucide="youtube" class="w-4 h-4"></i>
+            Reel & Read Channel
+          </a>
+          <a href="https://youtube.com/@booktalk-thebigtalk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-charcoal-900 hover:bg-charcoal-800 text-cream-100 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition shadow-sm">
+            <i data-lucide="youtube" class="w-4 h-4 text-crimson-600"></i>
+            BookTalk - The Big Talk
+          </a>
+          <button onclick="handlePublicOrEditorUpload('video')" class="inline-flex items-center gap-2 bg-cream-50 hover:bg-cream-200 text-charcoal-900 border border-charcoal-900 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
+            <i data-lucide="camera" class="w-4 h-4 text-crimson-600"></i>
+            വീഡിയോ Upload (Mobile / YouTube)
+          </button>
+        </div>
+      </div>
+
+      <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Video Cards rendered here -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABOUT US SECTION: ഞങ്ങളെക്കുറിച്ച് (About Us)                          -->
+    <!-- ===================================================================== -->
+    <section id="about-us-section" class="pt-8 border-t-2 border-charcoal-900 scroll-mt-28">
+      <div class="bg-cream-50 rounded-3xl border border-cream-300 shadow-md overflow-hidden">
+        <!-- Editorial Header Strip -->
+        <div class="bg-charcoal-900 text-cream-100 px-6 sm:px-10 py-6 border-b-4 border-crimson-600 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">Since 1997 • Thiruvananthapuram</span>
+            <h2 class="ml-heading text-2xl sm:text-3xl font-bold text-white mt-1">
+              ഞങ്ങളെക്കുറിച്ച് (About Us)
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-2 bg-charcoal-800 border border-white/10 px-4 py-2 rounded-full text-xs sm:text-sm text-cream-200 self-start sm:self-auto">
+            <i data-lucide="landmark" class="w-4 h-4 text-crimson-600"></i>
+            <span>മാധ്യമ പഠനകേന്ദ്രം ലിറ്ററേച്ചർ ട്രസ്റ്റ്</span>
+          </div>
+        </div>
+
+        <!-- Main About Us Editorial Content -->
+        <div class="p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+          <!-- Left 7 Columns: Historical Narrative & Mission -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="ml-body text-base sm:text-[17.5px] text-charcoal-900 space-y-5">
+              <p class="first-letter:text-4xl first-letter:font-bold first-letter:text-crimson-600 first-letter:mr-1.5 first-letter:float-left">
+                1997 മുതൽ തിരുവനന്തപുരത്തിന്റെ സാംസ്കാരിക സായാഹ്നങ്ങളെയും മാധ്യമ സംവാദങ്ങളെയും സജീവമാക്കുന്ന നിറസാന്നിധ്യമാണ് ‘മാധ്യമ പഠനകേന്ദ്രം’. കേരളത്തിന്റെ തലസ്ഥാന നഗരിയിൽ മാധ്യമ സംബന്ധിയായ ഗൗരവമേറിയ ചർച്ചകൾക്കും സാംസ്കാരിക കൂട്ടായ്മകൾക്കും തുടക്കം കുറിച്ചുകൊണ്ടാണ് ഈ പ്രസ്ഥാനം വേരുറപ്പിച്ചത്. കേരളത്തിലെ ടെലിവിഷൻ രംഗത്ത് ആദ്യമായി മാധ്യമ-പത്രപ്രവർത്തക അവാർഡ് ചടങ്ങ് ഏർപ്പെടുത്തിയ ചരിത്രനേട്ടവും മാധ്യമ പഠനകേന്ദ്രത്തിന് സ്വന്തമാണ്.
+              </p>
+
+              <p>
+                സോഷ്യൽ മീഡിയയുടെ അതിപ്രസരമുള്ള പുതിയ കാലത്തിന്റെ വെല്ലുവിളികളെയും സാധ്യതകളെയും ക്രിയാത്മകമായി ഏറ്റെടുക്കുന്നതിന്റെ ഭാഗമായി ‘മാധ്യമ പഠനകേന്ദ്രം ലിറ്ററേച്ചർ ട്രസ്റ്റ്’ രൂപീകരിക്കുകയും ‘ബുക്‌ടോക്ക് കേരള’ (Book Talk Kerala) എന്ന നൂതന സാഹിത്യ സംരംഭത്തിന് തുടക്കം കുറിക്കുകയും ചെയ്തു. സാഹിത്യ സംവാദങ്ങൾ, ശില്പശാലകൾ, പുസ്തക പ്രോത്സാഹന വേദികൾ, സാഹിത്യ പുരസ്കാരങ്ങൾ എന്നിവയിലൂടെ വായനയുടെയും എഴുത്തിന്റെയും ഒരു പുതിയ വസന്തത്തിന് ഞങ്ങൾ വേദിയൊരുക്കുന്നു.
+              </p>
+
+              <p>
+                ഡിജിറ്റൽ ലോകത്ത് സജീവമാകുന്നതിനായി ‘Reel & Read’ , ‘Book Talk Kerala’ എന്നീ രണ്ട് യൂട്യൂബ് ചാനലുകളും, ‘മാധ്യമ പഠനകേന്ദ്രം’ എന്ന ഫേസ്ബുക്ക് പേജും ഞങ്ങൾ പ്രവർത്തിപ്പിക്കുന്നു.
+              </p>
+            </div>
+
+            <!-- Digital Presence Quick Links Bar -->
+            <div class="pt-4 border-t border-cream-300 flex flex-wrap items-center gap-3">
+              <a href="https://youtube.com/@ReelAndReadChannel" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-crimson-600 hover:bg-crimson-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition">
+                <i data-lucide="youtube" class="w-4 h-4"></i>
+                Reel & Read
+              </a>
+              <a href="https://youtube.com/@booktalk-thebigtalk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-charcoal-900 hover:bg-charcoal-800 text-cream-100 text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition">
+                <i data-lucide="youtube" class="w-4 h-4 text-crimson-600"></i>
+                Book Talk Kerala
+              </a>
+              <a href="https://www.facebook.com/search/top?q=%E0%B4%AE%E0%B4%BE%E0%B4%A7%E0%B5%8D%E0%B4%AF%E0%B4%AE%20%E0%B4%AA%E0%B4%A0%E0%B4%A8%20%E0%B4%95%E0%B5%87%E0%B4%A8%E0%B5%8D%E0%B4%A6%E0%B5%8D%E0%B4%B0%E0%B4%82" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-cream-200 hover:bg-cream-300 text-charcoal-900 border border-cream-300 text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition">
+                <i data-lucide="facebook" class="w-4 h-4 text-blue-700"></i>
+                മാധ്യമ പഠനകേന്ദ്രം
+              </a>
+            </div>
+          </div>
+
+          <!-- Right 5 Columns: Leadership & 1997 Heritage Card -->
+          <div class="lg:col-span-5 bg-cream-100 rounded-2xl border-2 border-charcoal-900 p-6 sm:p-7 space-y-6 shadow-sm">
+            <div class="flex items-center gap-2.5 border-b border-cream-300 pb-3.5">
+              <span class="w-9 h-9 rounded-xl bg-crimson-600 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <h3 class="ml-heading text-lg sm:text-xl font-bold text-charcoal-900">
+                  നേതൃത്വവും പൈതൃകവും:
+                </h3>
+                <p class="text-xs text-charcoal-800/70">Leadership & Cultural Legacy</p>
+              </div>
+            </div>
+
+            <!-- Current Leadership Box -->
+            <div class="bg-cream-50 rounded-xl p-4 sm:p-5 border-l-4 border-crimson-600 shadow-2xs space-y-2.5">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-crimson-600 bg-crimson-600/10 px-2.5 py-0.5 rounded-md">
+                നിലവിലെ നേതൃത്വം
+              </span>
+              <p class="ml-body text-sm sm:text-base font-medium text-charcoal-900">
+                <strong class="font-bold text-charcoal-900">എം. എഫ്. തോമസ്</strong> (പ്രസിഡന്റ്), <strong class="font-bold text-charcoal-900">ഡോ. ടി. ഷിറാസ് ഖാൻ</strong> (ഡയറക്ടർ) എന്നിവരുടെ നേതൃത്വത്തിലാണ് നിലവിൽ മാധ്യമ പഠനകേന്ദ്രം പ്രവർത്തിക്കുന്നത്.
+              </p>
+            </div>
+
+            <!-- 1997 Founding Heritage Box -->
+            <div class="bg-cream-50 rounded-xl p-4 sm:p-5 border-l-4 border-charcoal-900 shadow-2xs space-y-2.5">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-charcoal-900 bg-cream-200 px-2.5 py-0.5 rounded-md">
+                1997-ലെ സ്ഥാപക പൈതൃകം
+              </span>
+              <p class="ml-body text-sm sm:text-base text-charcoal-900">
+                1997-ൽ ഈ പ്രസ്ഥാനത്തിന് തുടക്കം കുറിക്കുമ്പോൾ മലയാളത്തിന്റെ പ്രിയകവി <strong class="font-bold">ശ്രീ. പി. ഭാസ്കരൻ മാഷായിരുന്നു</strong> രക്ഷാധികാരി. <strong class="font-bold">ശ്രീ. പി. ഗോവിന്ദപ്പിള്ള</strong> ഉപദേശക സമിതി ചെയർമാനായും, <strong class="font-bold">ശ്രീ. നരേന്ദ്രപ്രസാദ്, ശ്രീ. ലെനിൻ രാജേന്ദ്രൻ, ശ്രീ. ഹരികുമാർ, ശ്രീ. കെ. ജി. ജോർജ്</strong> തുടങ്ങിയ മഹാപ്രതിഭകൾ സമിതി അംഗങ്ങളായും ഈ പ്രസ്ഥാനത്തിന് കരുത്തുപകർന്നു.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER: SUBMISSIONS, SOCIAL LINKS & PUBLISHER INFO -->
+  <footer id="submissions-footer" class="bg-charcoal-900 text-cream-100 mt-16 border-t-4 border-crimson-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+        <!-- Column 1: About Publication -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-crimson-600 flex items-center justify-center text-white font-bold text-lg">
+              BT
+            </div>
+            <div>
+              <h3 class="ml-heading text-xl font-bold text-white">ബുക്ക് ടോക്ക് കേരള</h3>
+              <p class="text-xs text-cream-300">BookTalk Kerala • ഒരു മാധ്യമ പഠനകേന്ദ്രം പ്രസിദ്ധീകരണം</p>
+            </div>
+          </div>
+          <p class="ml-excerpt text-sm text-cream-200/90">
+            1997 മുതൽ തിരുവനന്തപുരത്തിന്റെ സാംസ്കാരിക-മാധ്യമ രംഗത്ത് പ്രവർത്തിക്കുന്ന മാധ്യമ പഠനകേന്ദ്രം ലിറ്ററേച്ചർ ട്രസ്റ്റിന്റെ സാഹിത്യ പ്രസിദ്ധീകരണം.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a href="#about-us-section" class="text-xs font-semibold text-crimson-500 hover:text-white underline">
+              ഞങ്ങളെക്കുറിച്ച് കൂടുതൽ വായിക്കുക →
+            </a>
+            <button onclick="copyFullPageHTML()" class="inline-flex items-center gap-1.5 bg-charcoal-800 hover:bg-crimson-600 text-cream-100 text-xs font-medium px-3 py-1.5 rounded-lg border border-white/10 transition cursor-pointer" title="Copy Complete HTML Source Code">
+              <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+              Copy Complete HTML Code
+            </button>
+          </div>
+        </div>
+
+        <!-- Column 2: Send Your Writings (Email & WhatsApp) -->
+        <div class="bg-charcoal-800 rounded-2xl p-6 border border-white/10 space-y-4">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider bg-crimson-600 text-white px-2.5 py-1 rounded-md">
+            Call for Submissions
+          </span>
+          <h3 class="ml-heading text-lg font-bold text-white">
+            രചനകൾ അയക്കാൻ (Send Your Writings)
+          </h3>
+          <p class="text-xs sm:text-sm text-cream-200 leading-relaxed">
+            നിങ്ങളുടെ കഥകൾ, കവിതകൾ, നിരൂപണങ്ങൾ, ലേഖനങ്ങൾ എന്നിവ താഴെ കാണുന്ന ഇമെയിലിലോ വാട്സ്ആപ്പ് നമ്പറിലോ അയക്കുക:
+          </p>
+
+          <div class="space-y-3 pt-1">
+            <!-- Email -->
+            <div class="flex items-center justify-between gap-2 bg-charcoal-900 p-3 rounded-xl border border-white/10">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <i data-lucide="mail" class="w-4 h-4 text-crimson-600 shrink-0"></i>
+                <a href="mailto:madhyamapadanakendram@gmail.com" class="text-xs sm:text-sm text-white hover:text-crimson-600 truncate font-medium">
+                  madhyamapadanakendram@gmail.com
+                </a>
+              </div>
+              <button onclick="copyText('madhyamapadanakendram@gmail.com', 'ഇമെയിൽ വിലാസം കോപ്പി ചെയ്തു!')" class="text-xs bg-white/10 hover:bg-crimson-600 text-white px-2.5 py-1 rounded-lg transition shrink-0 cursor-pointer">
+                Copy
+              </button>
+            </div>
+
+            <!-- WhatsApp -->
+            <div class="flex items-center justify-between gap-2 bg-charcoal-900 p-3 rounded-xl border border-white/10">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <a href="https://wa.me/919447265499" target="_blank" rel="noopener noreferrer" class="text-sm text-white hover:text-emerald-400 font-semibold">
+                  WhatsApp: 9447265499
+                </a>
+              </div>
+              <a href="https://wa.me/919447265499" target="_blank" rel="noopener noreferrer" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-lg transition shrink-0">
+                Chat
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: Official Social Media Channels -->
+        <div class="space-y-4">
+          <h3 class="ml-heading text-lg font-bold text-white">
+            ഞങ്ങളുടെ ചാനലുകളും സോഷ്യൽ മീഡിയയും
+          </h3>
+          <p class="text-xs sm:text-sm text-cream-200/80">
+            പുസ്തക ചർച്ചകളും വീഡിയോ അഭിമുഖങ്ങളും കാണാൻ ഞങ്ങളുടെ YouTube, Facebook പേജുകൾ സന്ദർശിക്കുക:
+          </p>
+
+          <div class="space-y-2.5">
+            <!-- YouTube 1 -->
+            <a href="https://youtube.com/@ReelAndReadChannel" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-charcoal-800 hover:bg-crimson-600/20 border border-white/10 hover:border-crimson-600 transition group">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-crimson-600 flex items-center justify-center text-white">
+                  <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                </span>
+                <div>
+                  <div class="text-sm font-semibold text-white group-hover:text-crimson-500">Reel & Read Channel</div>
+                  <div class="text-xs text-cream-300">youtube.com/@ReelAndReadChannel</div>
+                </div>
+              </div>
+              <i data-lucide="external-link" class="w-4 h-4 text-cream-300"></i>
+            </a>
+
+            <!-- YouTube 2 -->
+            <a href="https://youtube.com/@booktalk-thebigtalk" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-charcoal-800 hover:bg-crimson-600/20 border border-white/10 hover:border-crimson-600 transition group">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-crimson-600 flex items-center justify-center text-white">
+                  <i data-lucide="tv" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <div class="text-sm font-semibold text-white group-hover:text-crimson-500">BookTalk - The Big Talk</div>
+                  <div class="text-xs text-cream-300">youtube.com/@booktalk-thebigtalk</div>
+                </div>
+              </div>
+              <i data-lucide="external-link" class="w-4 h-4 text-cream-300"></i>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/search/top?q=%E0%B4%AE%E0%B4%BE%E0%B4%A7%E0%B5%8D%E0%B4%AF%E0%B4%AE%20%E0%B4%AA%E0%B4%A0%E0%B4%A8%20%E0%B4%95%E0%B5%87%E0%B4%A8%E0%B5%8D%E0%B4%A6%E0%B5%8D%E0%B4%B0%E0%B4%82" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-charcoal-800 hover:bg-blue-600/20 border border-white/10 hover:border-blue-500 transition group">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white">
+                  <i data-lucide="facebook" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <div class="text-sm font-semibold text-white">മാധ്യമ പഠന കേന്ദ്രം</div>
+                  <div class="text-xs text-cream-300">Facebook Official Page</div>
+                </div>
+              </div>
+              <i data-lucide="external-link" class="w-4 h-4 text-cream-300"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-300">
+        <p>© 2026 ബുക്ക് ടോക്ക് കേരള (BookTalk Kerala) — ഒരു മാധ്യമ പഠനകേന്ദ്രം പ്രസിദ്ധീകരണം. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
+        <p>മാധ്യമ പഠനകേന്ദ്രം ലിറ്ററേച്ചർ ട്രസ്റ്റ്, തിരുവനന്തപുരം</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: FULL ARTICLE READER MODAL                                    -->
+  <!-- ===================================================================== -->
+  <div id="article-reader-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/80 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-4xl mx-auto bg-cream-50 rounded-2xl shadow-2xl border border-cream-300 overflow-hidden my-4 modal-fade">
+      <!-- Reader Sticky Top Bar -->
+      <div class="sticky top-0 z-10 bg-cream-50/95 backdrop-blur-xs border-b border-cream-300 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span id="reader-category-badge" class="bg-crimson-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+            കഥ
+          </span>
+          <span class="text-xs text-charcoal-800/70 hidden sm:inline">ബുക്ക് ടോക്ക് കേരള</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Malayalam Font Size Controls -->
+          <div class="flex items-center bg-cream-200 rounded-lg p-1 border border-cream-300" title="ഫോണ്ട് വലുപ്പം ക്രമീകരിക്കുക">
+            <button onclick="adjustReaderFontSize(-2)" class="px-2.5 py-1 text-xs font-bold hover:bg-white rounded-md transition cursor-pointer">A-</button>
+            <span class="text-xs px-1.5 text-charcoal-800/70">അക്ഷരം</span>
+            <button onclick="adjustReaderFontSize(2)" class="px-2.5 py-1 text-xs font-bold hover:bg-white rounded-md transition cursor-pointer">A+</button>
+          </div>
+
+          <button onclick="shareCurrentArticle()" class="p-2 rounded-lg bg-cream-200 hover:bg-charcoal-900 hover:text-white transition cursor-pointer" title="ലിങ്ക് പകർത്തുക">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+          </button>
+
+          <button onclick="closeModal('article-reader-modal')" class="p-2 rounded-lg bg-crimson-600 hover:bg-crimson-700 text-white transition cursor-pointer" title="അടയ്ക്കുക">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Article Content Body -->
+      <article class="px-5 sm:px-10 py-8 space-y-6">
+        <header class="space-y-4">
+          <h1 id="reader-title" class="ml-heading text-2xl sm:text-4xl font-bold text-charcoal-900">
+            ലേഖനത്തിന്റെ തലക്കെട്ട്
+          </h1>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 py-3 border-y border-cream-300 text-sm text-charcoal-800/80">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-full bg-charcoal-900 text-cream-100 flex items-center justify-center font-bold text-sm">
+                <i data-lucide="feather" class="w-4 h-4 text-crimson-600"></i>
+              </div>
+              <div>
+                <div id="reader-author" class="font-bold text-charcoal-900">എഴുത്തുകാരൻ</div>
+                <div id="reader-date" class="text-xs text-charcoal-800/70">തീയതി</div>
+              </div>
+            </div>
+            <div class="text-xs font-medium bg-cream-200 px-3 py-1 rounded-full">
+              മാധ്യമ പഠനകേന്ദ്രം പ്രസിദ്ധീകരണം
+            </div>
+          </div>
+        </header>
+
+        <!-- Cover Image -->
+        <div id="reader-image-wrapper" class="rounded-2xl overflow-hidden border border-cream-300 bg-cream-200">
+          <img id="reader-image" src="" alt="Article Cover" class="w-full max-h-[440px] object-cover" onerror="this.src='https://placehold.co/900x450/141414/FAF7F2?text=BookTalk+Kerala'" />
+        </div>
+
+        <!-- Full Malayalam / English Body Text -->
+        <div id="reader-body-text" class="ml-body text-charcoal-900 space-y-5 whitespace-pre-line" style="font-size: 19px;">
+          <!-- Paragraphs rendered here -->
+        </div>
+
+        <!-- PDF Attachment Section (If Article has attached PDF) -->
+        <div id="reader-pdf-attachment-box" class="hidden mt-8 p-5 rounded-2xl bg-cream-200 border-2 border-charcoal-900 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-crimson-600 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="file-text" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-charcoal-900 text-base">അനുബന്ധ PDF രേഖ (Attached PDF Document)</h4>
+                <p id="reader-pdf-filename" class="text-xs text-charcoal-800/80">document.pdf</p>
+              </div>
+            </div>
+            <a id="reader-pdf-download-link" href="#" download="BookTalk_Kerala_Attachment.pdf" target="_blank" class="inline-flex items-center justify-center gap-2 bg-charcoal-900 hover:bg-crimson-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              PDF ഡൗൺലോഡ് ചെയ്യുക
+            </a>
+          </div>
+          <!-- Embedded PDF Preview -->
+          <div id="reader-pdf-embed-container" class="w-full h-96 rounded-xl overflow-hidden border border-cream-300 bg-white">
+            <iframe id="reader-pdf-iframe" class="w-full h-full" title="PDF Attachment Preview"></iframe>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: EDITOR PASSWORD LOGIN MODAL                                  -->
+  <!-- ===================================================================== -->
+  <div id="editor-login-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cream-50 max-w-md w-full rounded-2xl border border-cream-300 shadow-2xl p-6 sm:p-8 space-y-5 modal-fade">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-crimson-600 text-white flex items-center justify-center">
+            <i data-lucide="key-round" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="ml-heading text-lg font-bold text-charcoal-900">എഡിറ്റർ ലോഗിൻ</h3>
+            <p class="text-xs text-charcoal-800/70">രചനകൾ പ്രസിദ്ധീകരിക്കാൻ പാസ്‌വേഡ് നൽകുക</p>
+          </div>
+        </div>
+        <button onclick="closeModal('editor-login-modal')" class="p-1.5 rounded-lg hover:bg-cream-200 text-charcoal-800 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitEditorLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-charcoal-800 mb-1.5">
+            Editor Password
+          </label>
+          <input
+            type="password"
+            id="editor-password-input"
+            required
+            placeholder="പാസ്‌വേഡ് ടൈപ്പ് ചെയ്യുക..."
+            class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 focus:border-crimson-600 focus:outline-none text-charcoal-900"
+          />
+          <p id="editor-login-error" class="hidden text-xs text-crimson-600 font-semibold mt-1.5">
+            തെറ്റായ പാസ്‌വേഡ്! വീണ്ടും ശ്രമിക്കുക.
+          </p>
+        </div>
+
+        <div class="bg-cream-200/80 p-3 rounded-xl text-xs text-charcoal-800 flex items-center justify-between">
+          <span>Default Editor Password:</span>
+          <code class="font-mono font-bold text-crimson-600 bg-white px-2 py-0.5 rounded border border-cream-300">booktalk2026</code>
+        </div>
+
+        <button type="submit" class="w-full bg-crimson-600 hover:bg-crimson-700 text-white font-bold py-3 rounded-xl transition shadow-md cursor-pointer">
+          പ്രവേശിക്കുക (Unlock Editor Studio)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: EDITOR PUBLISHING STUDIO (Articles, PDFs, Posters, Videos)   -->
+  <!-- ===================================================================== -->
+  <div id="editor-studio-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/85 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-3xl mx-auto bg-cream-50 rounded-2xl border border-cream-300 shadow-2xl overflow-hidden my-4 modal-fade">
+      <!-- Studio Header -->
+      <div class="bg-charcoal-900 text-cream-100 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-lg bg-crimson-600 flex items-center justify-center text-white">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          </span>
+          <div>
+            <h3 class="ml-heading text-lg font-bold text-white">എഡിറ്റർ പബ്ലിഷിംഗ് സ്റ്റുഡിയോ</h3>
+            <p class="text-xs text-cream-300">ബുക്ക് ടോക്ക് കേരള — ഉള്ളടക്കം പ്രസിദ്ധീകരിക്കുക</p>
+          </div>
+        </div>
+        <button onclick="closeModal('editor-studio-modal')" class="p-2 rounded-lg bg-white/10 hover:bg-crimson-600 text-white transition cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Studio Tabs -->
+      <div class="bg-cream-200 px-4 sm:px-6 pt-3 flex flex-wrap gap-2 border-b border-cream-300">
+        <button id="tab-btn-article" onclick="switchStudioTab('article')" class="studio-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-cream-50 text-crimson-600 border-t-2 border-crimson-600 cursor-pointer">
+          1. രചനകൾ / ലേഖനം (Copy-Paste + PDF)
+        </button>
+        <button id="tab-btn-poster" onclick="switchStudioTab('poster')" class="studio-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-charcoal-800 hover:bg-cream-100 cursor-pointer">
+          2. വാർത്ത & PDF പോസ്റ്റർ Upload
+        </button>
+        <button id="tab-btn-video" onclick="switchStudioTab('video')" class="studio-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-charcoal-800 hover:bg-cream-100 cursor-pointer">
+          3. വീഡിയോ ഗാലറി (Mobile / YouTube)
+        </button>
+        <button id="tab-btn-manage" onclick="switchStudioTab('manage')" class="studio-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-charcoal-800 hover:bg-cream-100 cursor-pointer">
+          4. നിയന്ത്രിക്കുക (Manage)
+        </button>
+      </div>
+
+      <!-- TAB 1: PUBLISH ARTICLE (Copy/Paste + Optional PDF Attachment) -->
+      <form id="studio-form-article" onsubmit="publishArticleSubmit(event)" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-charcoal-900 mb-1">വിഭാഗം (Category) *</label>
+            <select id="art-category" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-sm font-medium focus:border-crimson-600 focus:outline-none">
+              <option value="കഥ">കഥ (Story)</option>
+              <option value="കവിത">കവിത (Poem)</option>
+              <option value="സിനിമ">സിനിമ (Cinema)</option>
+              <option value="നിരൂപണം">നിരൂപണം (Review)</option>
+              <option value="വിദ്യാഭ്യാസം">വിദ്യാഭ്യാസം (Education)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-charcoal-900 mb-1">എഴുത്തുകാരൻ / ലേഖകൻ (Author) *</label>
+            <input type="text" id="art-author" required placeholder="ഉദാ: ഡോ. കെ. രാധാകൃഷ്ണൻ" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-sm focus:border-crimson-600 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-charcoal-900 mb-1">തലക്കെട്ട് (Headline) *</label>
+          <input type="text" id="art-title" required placeholder="മലയാളത്തിലോ ഇംഗ്ലീഷിലോ തലക്കെട്ട് നൽകുക..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-sm font-semibold focus:border-crimson-600 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-charcoal-900 mb-1">ചെറിയ വിവരണം (Short Excerpt) *</label>
+          <textarea id="art-excerpt" rows="2" required placeholder="കാർഡിൽ കാണിക്കേണ്ട 2 വരി സംഗ്രഹം..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-cream-300 text-sm focus:border-crimson-600 focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold text-charcoal-900">പൂർണ്ണരചന (Copy / Paste Full Content) *</label>
+            <span class="text-[11px] text-crimson-600 font-medium">മലയാളം യൂണികോഡ് ടെക്സ്റ്റ് നേരിട്ട് Paste ചെയ്യാം</span>
+          </div>
+          <textarea id="art-content" rows="7" required placeholder="നിങ്ങളുടെ കഥ, കവിത, അല്ലെങ്കിൽ ലേഖനം ഇവിടെ Copy / Paste ചെയ്യുക..." class="ml-body w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-base focus:border-crimson-600 focus:outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <!-- Cover Image Upload or URL -->
+          <div class="bg-cream-100 p-3.5 rounded-xl border border-cream-300 space-y-2">
+            <label class="block text-xs font-bold text-charcoal-900">കവർ ചിത്രം (Cover Image)</label>
+            <input type="file" id="art-image-file" accept="image/*" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-charcoal-900 file:text-white hover:file:bg-crimson-600 cursor-pointer" />
+            <input type="url" id="art-image-url" placeholder="അല്ലെങ്കിൽ Image URL നൽകുക..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-cream-300 text-xs" />
+          </div>
+
+          <!-- Optional PDF Attachment -->
+          <div class="bg-cream-100 p-3.5 rounded-xl border border-cream-300 space-y-2">
+            <label class="block text-xs font-bold text-charcoal-900">PDF Attachment (നിർബന്ധമില്ല)</label>
+            <input type="file" id="art-pdf-file" accept="application/pdf" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-crimson-600 file:text-white hover:file:bg-crimson-700 cursor-pointer" />
+            <p class="text-[11px] text-charcoal-800/70">രചനയോടൊപ്പം PDF ഫയൽ കൂടി വായനക്കാർക്കായി ചേർക്കാം.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-charcoal-900 cursor-pointer">
+            <input type="checkbox" id="art-featured" class="w-4 h-4 accent-crimson-600 rounded" />
+            <span>പ്രധാന 'Featured Story' ബാനറായി നൽകുക</span>
+          </label>
+          <button type="submit" class="bg-crimson-600 hover:bg-crimson-700 text-white font-bold px-6 py-2.5 rounded-xl transition shadow-md text-sm cursor-pointer">
+            പ്രസിദ്ധീകരിക്കുക (Publish)
+          </button>
+        </div>
+      </form>
+
+      <!-- TAB 2: UPLOAD NEWS & PDF POSTERS -->
+      <form id="studio-form-poster" onsubmit="publishPosterSubmit(event)" class="hidden p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-charcoal-900 mb-1">വാർത്ത / പോസ്റ്റർ തലക്കെട്ട് (Title) *</label>
+          <input type="text" id="poster-title" required placeholder="ഉദാ: മാധ്യമ പഠനകേന്ദ്രം പുസ്തക ചർച്ച — പോസ്റ്റർ" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-sm font-semibold focus:border-crimson-600 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-charcoal-900 mb-1">വിവരണം / വാർത്താ കുറിപ്പ് (News Summary) *</label>
+          <textarea id="poster-desc" rows="3" required placeholder="വാർത്തയുടെ വിശദാംശങ്ങൾ അല്ലെങ്കിൽ പോസ്റ്റർ വിവരണം..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-sm focus:border-crimson-600 focus:outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 space-y-2">
+            <label class="block text-xs font-bold text-crimson-600">PDF പോസ്റ്റർ Upload ചെയ്യുക *</label>
+            <input type="file" id="poster-pdf-file" accept="application/pdf" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-crimson-600 file:text-white cursor-pointer" />
+            <p class="text-[11px] text-charcoal-800/70">PDF ഫയൽ നേരിട്ട് Upload ചെയ്യുക.</p>
+          </div>
+
+          <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 space-y-2">
+            <label class="block text-xs font-bold text-charcoal-900">പോസ്റ്റർ തമ്പ്നെയിൽ ചിത്രം (Optional)</label>
+            <input type="file" id="poster-thumb-file" accept="image/*" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-charcoal-900 file:text-white cursor-pointer" />
+            <p class="text-[11px] text-charcoal-800/70">കാർഡിൽ കാണിക്കാനുള്ള ചിത്രം.</p>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button type="submit" class="bg-crimson-600 hover:bg-crimson-700 text-white font-bold px-6 py-2.5 rounded-xl transition shadow-md text-sm cursor-pointer">
+            വാർത്ത / PDF പോസ്റ്റർ പ്രസിദ്ധീകരിക്കുക
+          </button>
+        </div>
+      </form>
+
+      <!-- TAB 3: VIDEO GALLERY UPLOAD (YouTube or Mobile Camera File) -->
+      <form id="studio-form-video" onsubmit="publishVideoSubmit(event)" class="hidden p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-charcoal-900 mb-1">വീഡിയോ തലക്കെട്ട് (Video Title) *</label>
+          <input type="text" id="vid-title" required placeholder="ഉദാ: പുതിയ പുസ്തകങ്ങളെക്കുറിച്ചുള്ള സംവാദം" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-sm font-semibold focus:border-crimson-600 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 space-y-2">
+            <label class="block text-xs font-bold text-crimson-600">Option A: YouTube വീഡിയോ ലിങ്ക്</label>
+            <input type="url" id="vid-youtube-url" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2 rounded-lg bg-white border border-cream-300 text-xs" />
+            <p class="text-[11px] text-charcoal-800/70">YouTube വീഡിയോ അല്ലെങ്കിൽ Shorts ലിങ്ക് പേസ്റ്റ് ചെയ്യുക.</p>
+          </div>
+
+          <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 space-y-2">
+            <label class="block text-xs font-bold text-charcoal-900">Option B: Mobile Camera വീഡിയോ Upload</label>
+            <input type="file" id="vid-mobile-file" accept="video/*" capture="environment" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-charcoal-900 file:text-white cursor-pointer" />
+            <p class="text-[11px] text-charcoal-800/70">ഫോണിലെ വീഡിയോ ഫയലോ ക്യാമറ വീഡിയോയോ തിരഞ്ഞെടുക്കുക.</p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-charcoal-900 mb-1">ചെറിയ വിവരണം (Description)</label>
+          <input type="text" id="vid-desc" placeholder="വീഡിയോയെക്കുറിച്ചുള്ള ചെറിയ കുറിപ്പ്..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-cream-300 text-sm" />
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button type="submit" class="bg-crimson-600 hover:bg-crimson-700 text-white font-bold px-6 py-2.5 rounded-xl transition shadow-md text-sm cursor-pointer">
+            വീഡിയോ ഗാലറിയിൽ ചേർക്കുക
+          </button>
+        </div>
+      </form>
+
+      <!-- TAB 4: MANAGE & PASSWORD SETTINGS -->
+      <div id="studio-form-manage" class="hidden p-6 space-y-6">
+        <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>
+            <h4 class="font-bold text-sm text-charcoal-900">എഡിറ്റർ പാസ്‌വേഡ് മാറ്റുക</h4>
+            <p class="text-xs text-charcoal-800/70">നിലവിലെ പാസ്‌വേഡ് പുതുക്കാൻ പുതിയത് നൽകുക.</p>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <input type="text" id="new-editor-password" placeholder="പുതിയ പാസ്‌വേഡ്" class="px-3 py-1.5 rounded-lg bg-white border border-cream-300 text-xs" />
+            <button onclick="updateEditorPassword()" class="bg-charcoal-900 hover:bg-crimson-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition cursor-pointer">
+              മാറ്റുക
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-sm text-charcoal-900 mb-3">പ്രസിദ്ധീകരിച്ച രചനകൾ നിയന്ത്രിക്കുക (Delete Posts)</h4>
+          <div id="manage-posts-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: PDF POSTER VIEWER MODAL                                      -->
+  <!-- ===================================================================== -->
+  <div id="poster-viewer-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/85 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-4xl mx-auto bg-cream-50 rounded-2xl border border-cream-300 shadow-2xl overflow-hidden my-4 modal-fade">
+      <div class="bg-charcoal-900 text-white px-6 py-4 flex items-center justify-between">
+        <h3 id="poster-modal-title" class="ml-heading text-lg font-bold truncate pr-4">PDF പോസ്റ്റർ</h3>
+        <div class="flex items-center gap-2">
+          <a id="poster-modal-download" href="#" download="Poster_BookTalk_Kerala.pdf" target="_blank" class="inline-flex items-center gap-1.5 bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Download PDF
+          </a>
+          <button onclick="closeModal('poster-viewer-modal')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div class="p-6 space-y-4">
+        <p id="poster-modal-desc" class="ml-excerpt text-sm text-charcoal-800"></p>
+        <div id="poster-modal-frame-box" class="w-full h-[520px] rounded-xl overflow-hidden border border-cream-300 bg-cream-200 flex items-center justify-center">
+          <!-- Iframe or Poster Graphic -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden bg-charcoal-900 text-cream-100 border-l-4 border-crimson-600 px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-crimson-600 shrink-0"></i>
+    <span id="toast-message">സന്ദേശം</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION & FIREBASE CLOUD PERSISTENCE                   -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, onSnapshot, collection, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Editorial Categories requested by user
+    const CATEGORIES = ['എല്ലാം', 'കഥ', 'കവിത', 'സിനിമ', 'നിരൂപണം', 'വിദ്യാഭ്യാസം'];
+
+    // Rich Authentic Malayalam Sample Editorial Content
+    const DEFAULT_ARTICLES = [
+      {
+        id: 'art-1',
+        category: 'നിരൂപണം',
+        title: 'വായനയുടെ പുതിയ ആകാശങ്ങൾ: ഡിജിറ്റൽ കാലത്തെ മലയാള സാഹിത്യവും സാംസ്കാരിക സംവാദങ്ങളും',
+        author: 'ഡോ. ടി. ഷിറാസ് ഖാൻ • മാധ്യമ പഠനകേന്ദ്രം',
+        date: 'നവംബർ 30, 2026',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80',
+        excerpt: 'അച്ചടി മാധ്യമങ്ങളിൽ നിന്ന് ഡിജിറ്റൽ ഇടങ്ങളിലേക്ക് മലയാള വായന മാറുമ്പോൾ, ഗൗരവമേറിയ സാഹിത്യ നിരൂപണങ്ങൾക്കും പുസ്തക ചർച്ചകൾക്കും പുതുജീവൻ കൈവരികയാണ്.',
+        content: `മലയാളത്തിന്റെ വായനാശീലങ്ങൾ കഴിഞ്ഞ ഒരു ദശകത്തിനിടയിൽ വലിയ പരിവർത്തനങ്ങൾക്ക് വിധേയമായിട്ടുണ്ട്. അച്ചടിച്ച പുസ്തകങ്ങളുടെ ഗന്ധവും താളുകളുടെ സ്പർശവും ഇന്നും വായനക്കാർക്ക് പ്രിയപ്പെട്ടതാണെങ്കിലും, ഡിജിറ്റൽ മാഗസിനുകളും ഓൺലൈൻ പുസ്തക ചർച്ചകളും പുതിയ തലമുറയെ സാഹിത്യത്തോട് കൂടുതൽ അടുപ്പിക്കുന്നു.\n\n1997 മുതൽ തിരുവനന്തപുരത്തിന്റെ സാംസ്കാരിക സായാഹ്നങ്ങളെ സജീവമാക്കുന്ന മാധ്യമ പഠനകേന്ദ്രത്തിന്റെ ആഭിമുഖ്യത്തിൽ ആരംഭിച്ച 'ബുക്ക് ടോക്ക് കേരള' (BookTalk Kerala) ലക്ഷ്യമിടുന്നത് കേവലം പുസ്തക പരിചയങ്ങൾ മാത്രമല്ല, മറിച്ച് സമകാലിക കേരളീയ സമൂഹത്തിലെ സാംസ്കാരികവും രാഷ്ട്രീയവുമായ ചലനങ്ങളെ സൂക്ഷ്മമായി വിലയിരുത്തുക എന്നതാണ്.\n\nകഥയും കവിതയും സിനിമയും വിദ്യാഭ്യാസവും ഒരുപോലെ ചർച്ച ചെയ്യപ്പെടുന്ന ഈ എഡിറ്റോറിയൽ ഇടം, നവാഗതരായ എഴുത്തുകാർക്കും വായനക്കാർക്കും ഇടയിലുള്ള ശക്തമായ പാലമായി മാറുകയാണ്. ഓരോ കൃതിയും അതിന്റെ കാലഘട്ടത്തോട് എങ്ങനെ സംവദിക്കുന്നു എന്ന അന്വേഷണമാണ് യഥാർത്ഥ നിരൂപണം.`,
+        pdfData: '',
+        pdfName: ''
+      },
+      {
+        id: 'art-2',
+        category: 'കഥ',
+        title: 'മഴനനഞ്ഞ പുസ്തകത്താളുകൾ',
+        author: 'മീര നായർ',
+        date: 'നവംബർ 25, 2026',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80',
+        excerpt: 'പഴയ ലൈബ്രറിയുടെ മൂലയിലെ പൊടിപിടിച്ച അലമാരയിൽ നിന്ന് കണ്ടെടുത്ത ആ ഡയറിക്കുറിപ്പുകൾ ഒരു ഗ്രാമത്തിന്റെ മുഴുവൻ ഓർമ്മകളെയും തിരിച്ചുവിളിച്ചു.',
+        content: `തുലാവർഷം തകർത്തു പെയ്യുന്ന ഒരു വൈകുന്നേരമാണ് മാധവൻ മാഷ് ആ പഴയ ഗ്രന്ഥശാലയുടെ പടികൾ കയറിയത്. ഓടിട്ട മേൽക്കൂരയിലൂടെ അരിച്ചിറങ്ങുന്ന മഴത്തുള്ളികൾ തടി അലമാരകളിലെ പഴയ പുസ്തകങ്ങളെ നനയ്ക്കുന്നുണ്ടായിരുന്നു.\n\nഅവസാനത്തെ നിരയിൽ, ചുവന്ന പുറംചട്ടയുള്ള ഒരു പഴയ നോട്ടുബുക്ക് അയാളുടെ കണ്ണിൽപ്പെട്ടു. താളുകൾ മറിച്ചപ്പോൾ അതിൽ മഷി പടർന്ന കൈപ്പടയിൽ എഴുതിയ കുറിപ്പുകൾ കണ്ടു. നാൽപ്പത് വർഷം മുൻപ് ഈ ഗ്രാമത്തിൽ നിന്ന് നാടുവിട്ടുപോയ ഒരു ചെറുപ്പക്കാരന്റെ സ്വപ്നങ്ങളായിരുന്നു അത്.\n\nഓരോ വരിയും വായിക്കുന്തോറും പുറത്തെ മഴയുടെ ശബ്ദം നേർത്തു വരുന്നതായും, പഴയ കാലത്തെ സൗഹൃദങ്ങളുടെ ചിരികൾ മുറിയിൽ നിറയുന്നതായും മാഷിന് തോന്നി. പുസ്തകങ്ങൾ ഒരിക്കലും മരിക്കുന്നില്ല; അവ പുതിയ വായനക്കാരെ കാത്തിരിക്കുക മാത്രമാണ് ചെയ്യുന്നത്.`,
+        pdfData: '',
+        pdfName: ''
+      },
+      {
+        id: 'art-3',
+        category: 'കവിത',
+        title: 'അക്ഷരങ്ങളുടെ കടൽത്തീരം',
+        author: 'സുധീഷ് കാവാലം',
+        date: 'നവംബർ 22, 2026',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80',
+        excerpt: 'തിരമാലകൾ മായ്ക്കാത്ത മണൽത്തരികളിൽ നമ്മൾ എഴുതിവെച്ച കവിതകൾ കാലത്തിന്റെ കാറ്റിൽ വീണ്ടും പൂക്കുന്നു.',
+        content: `തിരമാലകൾ വന്നു തൊടുന്ന തീരത്ത്\nനമ്മൾ എഴുതിവെച്ച വാക്കുകൾ,\nഉപ്പുകാറ്റിലും മായാതെ നിൽക്കുന്നു.\n\nഇരുട്ടിന്റെ ആഴങ്ങളിൽ\nഒരു ചെറുതിരി നാളം പോലെ\nഅക്ഷരങ്ങൾ വഴി കാട്ടുന്നു.\n\nമൗനം മുറിയുന്ന നിമിഷങ്ങളിൽ\nകവിത ഒരു പുഴയായി ഒഴുകുന്നു,\nവറ്റാത്ത ഓർമ്മകളുടെ\nപച്ചപ്പിലേക്ക് പടരുന്നു.`,
+        pdfData: '',
+        pdfName: ''
+      },
+      {
+        id: 'art-4',
+        category: 'സിനിമ',
+        title: 'മലയാള സിനിമയിലെ പുതിയ ആഖ്യാന പരീക്ഷണങ്ങളും ദൃശ്യഭാഷയും',
+        author: 'രാഹുൽ കൃഷ്ണൻ',
+        date: 'നവംബർ 18, 2026',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80',
+        excerpt: 'സൂക്ഷ്മമായ ശബ്ദമിശ്രണവും സ്വാഭാവിക അഭിനയവും കൊണ്ട് ഇന്ത്യൻ സിനിമയിൽ തന്നെ വേറിട്ട ഇടം നേടുന്ന സമകാലിക മലയാള ചലച്ചിത്രങ്ങൾ.',
+        content: `മലയാള സിനിമ ഇന്ന് ലോകസിനിമയ്ക്ക് മുന്നിൽ തലയുയർത്തി നിൽക്കുന്നത് അതിന്റെ വേറിട്ട കഥപറച്ചിൽ രീതി കൊണ്ടാണ്. വലിയ താരപ്പകിട്ടുകളേക്കാൾ, സാധാരണ മനുഷ്യരുടെ ജീവിതത്തിലെ ചെറിയ സംഘർഷങ്ങളെയും വൈകാരിക നിമിഷങ്ങളെയും ക്യാമറയിലൂടെ ഒപ്പിയെടുക്കാൻ പുതിയ സംവിധായകർക്ക് സാധിക്കുന്നു.\n\nതിരക്കഥയുടെ കെട്ടുറപ്പും, പശ്ചാത്തല സംഗീതത്തിന്റെ മിതത്വവും, ദൃശ്യങ്ങളുടെ സ്വാഭാവികതയും പ്രേക്ഷകനെ തിയേറ്റർ അനുഭവത്തിന്റെ ഭാഗമാക്കി മാറ്റുന്നു. സാഹിത്യകൃതികളിൽ നിന്ന് പ്രചോദനം ഉൾക്കൊള്ളുന്ന സിനിമകളും പ്രേക്ഷകപ്രീതി നേടുന്നുണ്ട്.`,
+        pdfData: '',
+        pdfName: ''
+      },
+      {
+        id: 'art-5',
+        category: 'വിദ്യാഭ്യാസം',
+        title: 'മാധ്യമ സാക്ഷരതയും പുതിയ തലമുറയുടെ വായനാശീലങ്ങളും',
+        author: 'പ്രൊഫ. സരള കുമാരി',
+        date: 'നവംബർ 14, 2026',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80',
+        excerpt: 'വിവരങ്ങളുടെ കുത്തൊഴുക്കുള്ള സോഷ്യൽ മീഡിയ കാലത്ത് ശരിയായ വാർത്തകളെ തിരിച്ചറിയാൻ വിദ്യാർത്ഥികൾക്ക് മാധ്യമ സാക്ഷരത അനിവാര്യമാണ്.',
+        content: `വിദ്യാഭ്യാസം എന്നത് പാഠപുസ്തകങ്ങളിലെ അറിവുകൾ മനഃപാഠമാക്കൽ മാത്രമല്ല, ചുറ്റുമുള്ള ലോകത്തെ വിമർശനാത്മകമായി വിലയിരുത്താനുള്ള കഴിവ് നേടൽ കൂടിയാണ്. ഡിജിറ്റൽ യുഗത്തിൽ വ്യാജവാർത്തകളും തെറ്റായ വിവരങ്ങളും അതിവേഗം പ്രചരിക്കുമ്പോൾ, മാധ്യമ സാക്ഷരത (Media Literacy) പാഠ്യപദ്ധതിയുടെ അവിഭാജ്യ ഘടകമാകേണ്ടതുണ്ട്.\n\nമാധ്യമ പഠനകേന്ദ്രം സംഘടിപ്പിക്കുന്ന ശില്പശാലകളിലൂടെ വിദ്യാർത്ഥികളിൽ വായനാശീലവും വിശകലന ശേഷിയും വളർത്താൻ സാധിക്കുന്നു. നല്ല പുസ്തകങ്ങളും ആനുകാലികങ്ങളും വായിക്കുന്ന വിദ്യാർത്ഥികൾക്ക് മാത്രമേ സർഗ്ഗാത്മകമായി ചിന്തിക്കാൻ കഴിയൂ.`,
+        pdfData: '',
+        pdfName: ''
+      },
+      {
+        id: 'art-6',
+        category: 'നിരൂപണം',
+        title: 'ചരിത്രവും മിത്തുകളും ഇഴചേരുന്ന പുതിയ നോവലുകൾ',
+        author: 'കെ. പി. നാരായണൻ',
+        date: 'നവംബർ 10, 2026',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=900&q=80',
+        excerpt: 'പ്രാദേശിക ചരിത്രങ്ങളെയും വാമൊഴി വഴക്കങ്ങളെയും ആധുനിക നോവൽ ഘടനയിലേക്ക് സന്നിവേശിപ്പിക്കുന്ന രചനാതന്ത്രങ്ങൾ.',
+        content: `മലയാള നോവൽ സാഹിത്യത്തിൽ സമീപകാലത്ത് ഉണ്ടായ ഏറ്റവും ശ്രദ്ധേയമായ പ്രവണത പ്രാദേശിക ചരിത്രങ്ങളുടെ വീണ്ടെടുപ്പാണ്. ദേശത്തിന്റെ പഴയ കഥകളും മിത്തുകളും പുതിയ കാലത്തിന്റെ രാഷ്ട്രീയ സാഹചര്യങ്ങളുമായി ചേർത്തുവെക്കുമ്പോൾ വായനക്കാർക്ക് അത് പുതിയൊരു അനുഭവമാകുന്നു.\n\nചരിത്രരേഖകളിൽ ഇടംപിടിക്കാതെ പോയ സാധാരണക്കാരുടെ ജീവിതമാണ് ഇത്തരം കൃതികളുടെ കരുത്ത്.`,
+        pdfData: '',
+        pdfName: ''
+      }
+    ];
+
+    const DEFAULT_POSTERS = [
+      {
+        id: 'poster-1',
+        title: 'ബുക്ക് ടോക്ക് കേരള — സാഹിത്യ സംവാദവും പുസ്തക പ്രകാശനവും (ഔദ്യോഗിക പോസ്റ്റർ)',
+        desc: 'മാധ്യമ പഠനകേന്ദ്രം ലിറ്ററേച്ചർ ട്രസ്റ്റ് സംഘടിപ്പിക്കുന്ന പ്രതിമാസ പുസ്തക ചർച്ചയുടെയും പുതിയ രചനകളുടെ ക്ഷണക്കത്തിന്റെയും PDF പോസ്റ്റർ.',
+        date: 'നവംബർ 28, 2026',
+        thumb: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80',
+        pdfData: '',
+        pdfName: 'BookTalk_Kerala_Bulletin_2026.pdf'
+      },
+      {
+        id: 'poster-2',
+        title: 'യുവ എഴുത്തുകാർക്കുള്ള മാധ്യമ-സാഹിത്യ ശില്പശാല — അറിയിപ്പ്',
+        desc: 'കഥ, കവിത, ചലച്ചിത്ര നിരൂപണം എന്നീ വിഭാഗങ്ങളിൽ രചനകൾ അയക്കുന്നതിനുള്ള മാർഗ്ഗനിർദ്ദേശങ്ങൾ അടങ്ങിയ ബുള്ളറ്റിൻ.',
+        date: 'നവംബർ 20, 2026',
+        thumb: 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=800&q=80',
+        pdfData: '',
+        pdfName: 'Madhyama_Padana_Kendram_Notice.pdf'
+      }
+    ];
+
+    const DEFAULT_VIDEOS = [
+      {
+        id: 'vid-1',
+        title: 'Reel & Read Channel — പുതിയ പുസ്തക വിശേഷങ്ങളും വായനാനുഭവങ്ങളും',
+        desc: 'പുസ്തക ലോകത്തെ പുതിയ ചർച്ചകൾ — Reel & Read YouTube ചാനൽ അവതരണം.',
+        type: 'youtube-channel',
+        url: 'https://youtube.com/@ReelAndReadChannel',
+        embedId: '',
+        thumb: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'vid-2',
+        title: 'BookTalk - The Big Talk — സാംസ്കാരിക അഭിമുഖ പരമ്പര',
+        desc: 'എഴുത്തുകാരും ചിന്തകരുമായുള്ള ദീർഘസംഭാഷണങ്ങൾ — BookTalk The Big Talk.',
+        type: 'youtube-channel',
+        url: 'https://youtube.com/@booktalk-thebigtalk',
+        embedId: '',
+        thumb: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    // Application State
+    let state = {
+      articles: [...DEFAULT_ARTICLES],
+      posters: [...DEFAULT_POSTERS],
+      videos: [...DEFAULT_VIDEOS],
+      activeCategory: 'എല്ലാം',
+      searchQuery: '',
+      isEditorLoggedIn: false,
+      editorPassword: 'booktalk2026',
+      visitorCount: 1428,
+      readerFontSize: 19,
+      currentArticle: null,
+      db: null,
+      user: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'booktalk-kerala-mag'
+    };
+
+    // Initialize Firebase Persistence (Following strict rules)
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          setupLocalFallback();
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        state.db = db;
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          state.user = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          state.user = cred.user;
+        }
+
+        if (!state.user) return;
+
+        // 1. Visitor Counter & Settings Sync
+        const metaRef = doc(db, 'artifacts', state.appId, 'public', 'data', 'magazine_meta', 'stats');
+        const metaSnap = await getDoc(metaRef);
+        if (!metaSnap.exists()) {
+          await setDoc(metaRef, { visitors: 1429, editorPassword: 'booktalk2026' });
+        } else {
+          await setDoc(metaRef, { visitors: increment(1) }, { merge: true });
+        }
+
+        onSnapshot(metaRef, (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data.visitors) {
+              state.visitorCount = data.visitors;
+              document.getElementById('visitor-count').textContent = state.visitorCount.toLocaleString('en-IN');
+            }
+            if (data.editorPassword) {
+              state.editorPassword = data.editorPassword;
+            }
+          }
+        }, (err) => console.error('Meta listener error:', err));
+
+        // 2. Sync Published Articles from Firestore
+        const articlesCol = collection(db, 'artifacts', state.appId, 'public', 'data', 'articles');
+        onSnapshot(articlesCol, (snapshot) => {
+          const cloudArticles = [];
+          snapshot.forEach((docSnap) => {
+            cloudArticles.push({ id: docSnap.id, ...docSnap.data(), isCloud: true });
+          });
+          cloudArticles.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          state.articles = [...cloudArticles, ...DEFAULT_ARTICLES];
+          renderAll();
+        }, (err) => console.error('Articles sync error:', err));
+
+        // 3. Sync News & PDF Posters
+        const postersCol = collection(db, 'artifacts', state.appId, 'public', 'data', 'posters');
+        onSnapshot(postersCol, (snapshot) => {
+          const cloudPosters = [];
+          snapshot.forEach((docSnap) => {
+            cloudPosters.push({ id: docSnap.id, ...docSnap.data(), isCloud: true });
+          });
+          cloudPosters.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          state.posters = [...cloudPosters, ...DEFAULT_POSTERS];
+          renderPosters();
+        }, (err) => console.error('Posters sync error:', err));
+
+        // 4. Sync Video Gallery
+        const videosCol = collection(db, 'artifacts', state.appId, 'public', 'data', 'videos');
+        onSnapshot(videosCol, (snapshot) => {
+          const cloudVideos = [];
+          snapshot.forEach((docSnap) => {
+            cloudVideos.push({ id: docSnap.id, ...docSnap.data(), isCloud: true });
+          });
+          cloudVideos.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          state.videos = [...cloudVideos, ...DEFAULT_VIDEOS];
+          renderVideos();
+        }, (err) => console.error('Videos sync error:', err));
+
+      } catch (e) {
+        console.warn('Running in offline editorial mode:', e);
+        setupLocalFallback();
+      }
+    }
+
+    function setupLocalFallback() {
+      state.visitorCount += 1;
+      document.getElementById('visitor-count').textContent = state.visitorCount.toLocaleString('en-IN');
+      renderAll();
+    }
+
+    // Render Category Filter Pills
+    function renderCategoryBar() {
+      const container = document.getElementById('category-filter-bar');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.activeCategory === cat;
+        return `
+          <button
+            onclick="filterByCategory('${cat}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
+              isActive
+                ? 'bg-crimson-600 text-white shadow-sm'
+                : 'bg-cream-50 text-charcoal-900 border border-cream-300 hover:bg-charcoal-900 hover:text-white'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Render Featured Story Banner
+    function renderFeaturedStory() {
+      const container = document.getElementById('featured-story-container');
+      const featured = state.articles.find(a => a.featured) || state.articles[0];
+      if (!featured) return;
+
+      container.innerHTML = `
+        <div class="lg:col-span-7 relative overflow-hidden bg-charcoal-900 min-h-[280px] sm:min-h-[400px]">
+          <img
+            src="${featured.image}"
+            alt="${featured.title}"
+            onerror="this.src='https://placehold.co/1000x600/141414/FAF7F2?text=BookTalk+Kerala'"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute top-4 left-4 flex items-center gap-2">
+            <span class="bg-crimson-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow">
+              ${featured.category}
+            </span>
+            ${featured.pdfData || featured.pdfName ? `
+              <span class="bg-charcoal-900/90 text-cream-100 text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1">
+                <i data-lucide="file-text" class="w-3.5 h-3.5 text-crimson-600"></i> PDF
+              </span>
+            ` : ''}
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-cream-50">
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 text-xs font-semibold text-crimson-600 uppercase tracking-wider">
+              <span>Cover Feature</span>
+              <span>•</span>
+              <span class="text-charcoal-800/70">${featured.date}</span>
+            </div>
+
+            <h2
+              onclick="openArticleReader('${featured.id}')"
+              class="ml-heading text-2xl sm:text-3xl font-bold text-charcoal-900 hover:text-crimson-600 transition cursor-pointer"
+            >
+              ${featured.title}
+            </h2>
+
+            <p class="ml-excerpt text-sm sm:text-base text-charcoal-800/85 line-clamp-4">
+              ${featured.excerpt}
+            </p>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-cream-300 flex flex-wrap items-center justify-between gap-4">
+            <div class="text-xs sm:text-sm font-semibold text-charcoal-900">
+              ${featured.author}
+            </div>
+
+            <button
+              onclick="openArticleReader('${featured.id}')"
+              class="inline-flex items-center gap-2 bg-charcoal-900 hover:bg-crimson-600 text-cream-100 text-xs sm:text-sm font-bold px-5 py-3 rounded-xl transition shadow-sm cursor-pointer"
+            >
+              <span>Read More / മുഴുവൻ വായിക്കുക</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Render 3-Column Articles Grid
+    function renderArticlesGrid() {
+      const grid = document.getElementById('articles-grid');
+      const heading = document.getElementById('active-category-heading');
+      const countLabel = document.getElementById('articles-count-label');
+
+      let filtered = state.articles;
+      if (state.activeCategory !== 'എല്ലാം') {
+        filtered = filtered.filter(a => a.category === state.activeCategory);
+        heading.textContent = `${state.activeCategory} — തിരഞ്ഞെടുത്ത രചനകൾ`;
+      } else {
+        heading.textContent = 'എല്ലാ രചനകളും (Latest Editorial Writings)';
+      }
+
+      if (state.searchQuery.trim() !== '') {
+        const q = state.searchQuery.toLowerCase();
+        filtered = filtered.filter(a =>
+          a.title.toLowerCase().includes(q) ||
+          a.excerpt.toLowerCase().includes(q) ||
+          a.author.toLowerCase().includes(q)
+        );
+      }
+
+      countLabel.textContent = `${filtered.length} രചനകൾ`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-cream-50 rounded-2xl p-10 text-center border border-cream-300 space-y-3">
+            <p class="ml-heading text-lg font-bold text-charcoal-900">ഈ വിഭാഗത്തിൽ നിലവിൽ രചനകൾ ലഭ്യമല്ല.</p>
+            <button onclick="filterByCategory('എല്ലാം')" class="bg-crimson-600 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer">
+              എല്ലാ രചനകളും കാണുക
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(art => `
+        <article class="bg-cream-50 rounded-2xl border border-cream-300 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col group">
+          <!-- Card Image -->
+          <div onclick="openArticleReader('${art.id}')" class="relative h-52 overflow-hidden bg-charcoal-900 cursor-pointer">
+            <img
+              src="${art.image}"
+              alt="${art.title}"
+              onerror="this.src='https://placehold.co/800x500/141414/FAF7F2?text=BookTalk+Kerala'"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 bg-crimson-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+              ${art.category}
+            </span>
+            ${art.pdfData || art.pdfName ? `
+              <span class="absolute top-3 right-3 bg-charcoal-900/90 text-cream-100 text-[11px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1">
+                <i data-lucide="file-text" class="w-3 h-3 text-crimson-600"></i> PDF
+              </span>
+            ` : ''}
+          </div>
+
+          <!-- Card Content -->
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-xs text-charcoal-800/70">
+                <span class="font-semibold text-charcoal-900 truncate max-w-[65%]">${art.author}</span>
+                <span>${art.date}</span>
+              </div>
+
+              <h3
+                onclick="openArticleReader('${art.id}')"
+                class="ml-heading text-lg sm:text-xl font-bold text-charcoal-900 group-hover:text-crimson-600 transition cursor-pointer line-clamp-2"
+              >
+                ${art.title}
+              </h3>
+
+              <p class="ml-excerpt text-sm text-charcoal-800/80 line-clamp-3">
+                ${art.excerpt}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-cream-300 flex items-center justify-between">
+              <button
+                onclick="openArticleReader('${art.id}')"
+                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-crimson-600 hover:text-charcoal-900 transition cursor-pointer"
+              >
+                <span>Read More / വായിക്കുക</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+
+              ${state.isEditorLoggedIn && art.isCloud ? `
+                <button onclick="deleteCloudItem('articles', '${art.id}')" class="text-xs text-charcoal-800/60 hover:text-crimson-600 p-1 cursor-pointer" title="Delete">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Render News & PDF Posters Section
+    function renderPosters() {
+      const grid = document.getElementById('posters-grid');
+      grid.innerHTML = state.posters.map(poster => `
+        <div class="bg-cream-50 rounded-2xl border border-cream-300 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 bg-charcoal-900 overflow-hidden">
+              <img
+                src="${poster.thumb || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80'}"
+                alt="${poster.title}"
+                onerror="this.src='https://placehold.co/800x450/C8102E/FAF7F2?text=PDF+Poster'"
+                class="w-full h-full object-cover opacity-90"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal-900/80 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 bg-charcoal-900 text-cream-100 border border-white/15 text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5">
+                <i data-lucide="file-text" class="w-3.5 h-3.5 text-crimson-600"></i>
+                PDF പോസ്റ്റർ / വാർത്ത
+              </span>
+              <span class="absolute bottom-3 left-3 text-xs text-cream-200 font-medium">${poster.date}</span>
+            </div>
+
+            <div class="p-5 space-y-2">
+              <h3 class="ml-heading text-lg font-bold text-charcoal-900">${poster.title}</h3>
+              <p class="ml-excerpt text-xs sm:text-sm text-charcoal-800/80 line-clamp-3">${poster.desc}</p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
+            <button
+              onclick="openPosterModal('${poster.id}')"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition cursor-pointer"
+            >
+              <i data-lucide="eye" class="w-4 h-4"></i>
+              പോസ്റ്റർ / PDF കാണുക
+            </button>
+            ${state.isEditorLoggedIn && poster.isCloud ? `
+              <button onclick="deleteCloudItem('posters', '${poster.id}')" class="p-2.5 rounded-xl bg-cream-200 hover:bg-crimson-600 hover:text-white transition cursor-pointer" title="Delete">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // Render Video Gallery Section
+    function renderVideos() {
+      const grid = document.getElementById('videos-grid');
+      grid.innerHTML = state.videos.map(vid => {
+        let mediaHtml = '';
+        if (vid.type === 'local-video' && vid.videoSrc) {
+          mediaHtml = `
+            <video controls class="w-full h-52 object-cover bg-black">
+              <source src="${vid.videoSrc}" type="video/mp4" />
+              നിങ്ങളുടെ ബ്രൗസർ വീഡിയോ പിന്തുണയ്ക്കുന്നില്ല.
+            </video>
+          `;
+        } else if (vid.embedId) {
+          mediaHtml = `
+            <iframe
+              class="w-full h-52"
+              src="https://www.youtube.com/embed/${vid.embedId}"
+              title="${vid.title}"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          `;
+        } else {
+          mediaHtml = `
+            <a href="${vid.url}" target="_blank" rel="noopener noreferrer" class="block relative h-52 bg-charcoal-900 group overflow-hidden">
+              <img
+                src="${vid.thumb || 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80'}"
+                alt="${vid.title}"
+                class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500"
+              />
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="w-14 h-14 rounded-full bg-crimson-600 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition">
+                  <i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+                </span>
+              </div>
+              <span class="absolute bottom-3 right-3 bg-charcoal-900/90 text-white text-[11px] font-semibold px-2.5 py-1 rounded-md">
+                YouTube ചാനൽ കാണുക ↗
+              </span>
+            </a>
+          `;
+        }
+
+        return `
+          <div class="bg-cream-50 rounded-2xl border border-cream-300 overflow-hidden shadow-xs flex flex-col justify-between">
+            <div>
+              ${mediaHtml}
+              <div class="p-5 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-crimson-600">
+                    ${vid.type === 'local-video' ? 'Mobile Camera Video' : 'BookTalk Video'}
+                  </span>
+                  ${state.isEditorLoggedIn && vid.isCloud ? `
+                    <button onclick="deleteCloudItem('videos', '${vid.id}')" class="text-xs text-charcoal-800/60 hover:text-crimson-600 cursor-pointer">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  ` : ''}
+                </div>
+                <h3 class="ml-heading text-base sm:text-lg font-bold text-charcoal-900">${vid.title}</h3>
+                <p class="ml-excerpt text-xs sm:text-sm text-charcoal-800/80">${vid.desc || ''}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function renderAll() {
+      renderCategoryBar();
+      renderFeaturedStory();
+      renderArticlesGrid();
+      renderPosters();
+      renderVideos();
+      renderManageList();
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // INTERACTIONS & GLOBAL HANDLERS
+    // =========================================================================
+    window.filterByCategory = (cat) => {
+      state.activeCategory = cat;
+      renderCategoryBar();
+      renderArticlesGrid();
+      lucide.createIcons();
+    };
+
+    window.resetToHome = (e) => {
+      if (e) e.preventDefault();
+      state.activeCategory = 'എല്ലാം';
+      state.searchQuery = '';
+      document.getElementById('article-search-input').value = '';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.handleSearch = (val) => {
+      state.searchQuery = val;
+      renderArticlesGrid();
+      lucide.createIcons();
+    };
+
+    // Full Article Reader Modal
+    window.openArticleReader = (id) => {
+      const art = state.articles.find(a => a.id === id);
+      if (!art) return;
+      state.currentArticle = art;
+
+      document.getElementById('reader-category-badge').textContent = art.category;
+      document.getElementById('reader-title').textContent = art.title;
+      document.getElementById('reader-author').textContent = art.author;
+      document.getElementById('reader-date').textContent = art.date;
+      document.getElementById('reader-image').src = art.image;
+
+      const bodyEl = document.getElementById('reader-body-text');
+      bodyEl.textContent = art.content;
+      bodyEl.style.fontSize = `${state.readerFontSize}px`;
+
+      // Handle Attached PDF
+      const pdfBox = document.getElementById('reader-pdf-attachment-box');
+      if (art.pdfData) {
+        pdfBox.classList.remove('hidden');
+        document.getElementById('reader-pdf-filename').textContent = art.pdfName || 'Attached_Document.pdf';
+        document.getElementById('reader-pdf-download-link').href = art.pdfData;
+        document.getElementById('reader-pdf-download-link').download = art.pdfName || 'BookTalk_Kerala.pdf';
+        document.getElementById('reader-pdf-iframe').src = art.pdfData;
+      } else {
+        pdfBox.classList.add('hidden');
+        document.getElementById('reader-pdf-iframe').src = '';
+      }
+
+      document.getElementById('article-reader-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.adjustReaderFontSize = (delta) => {
+      state.readerFontSize = Math.min(28, Math.max(15, state.readerFontSize + delta));
+      document.getElementById('reader-body-text').style.fontSize = `${state.readerFontSize}px`;
+    };
+
+    window.shareCurrentArticle = () => {
+      if (!state.currentArticle) return;
+      const text = `${state.currentArticle.title} — ബുക്ക് ടോക്ക് കേരള (BookTalk Kerala)`;
+      copyText(text, 'ലേഖനത്തിന്റെ വിവരങ്ങൾ കോപ്പി ചെയ്തു!');
+    };
+
+    // Poster Viewer Modal
+    window.openPosterModal = (id) => {
+      const poster = state.posters.find(p => p.id === id);
+      if (!poster) return;
+
+      document.getElementById('poster-modal-title').textContent = poster.title;
+      document.getElementById('poster-modal-desc').textContent = poster.desc;
+
+      const dlBtn = document.getElementById('poster-modal-download');
+      const frameBox = document.getElementById('poster-modal-frame-box');
+
+      if (poster.pdfData) {
+        dlBtn.classList.remove('hidden');
+        dlBtn.href = poster.pdfData;
+        dlBtn.download = poster.pdfName || 'Poster.pdf';
+        frameBox.innerHTML = `<iframe src="${poster.pdfData}" class="w-full h-full" title="PDF Poster"></iframe>`;
+      } else {
+        dlBtn.classList.add('hidden');
+        frameBox.innerHTML = `
+          <div class="p-6 text-center space-y-4 max-w-lg">
+            <img src="${poster.thumb}" class="max-h-72 mx-auto rounded-xl shadow-md" alt="Poster Preview" />
+            <p class="text-xs text-charcoal-800/80">ഔദ്യോഗിക അറിയിപ്പ്: ${poster.pdfName || 'മാധ്യമ പഠനകേന്ദ്രം ബുള്ളറ്റിൻ'}</p>
+          </div>
+        `;
+      }
+
+      document.getElementById('poster-viewer-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.closeModal = (modalId) => {
+      document.getElementById(modalId).classList.add('hidden');
+    };
+
+    // =========================================================================
+    // EDITOR AUTHENTICATION & STUDIO CONTROLS
+    // =========================================================================
+    window.handleEditorButtonClick = () => {
+      if (state.isEditorLoggedIn) {
+        openStudioModal('article');
+      } else {
+        document.getElementById('editor-login-error').classList.add('hidden');
+        document.getElementById('editor-password-input').value = '';
+        document.getElementById('editor-login-modal').classList.remove('hidden');
+      }
+    };
+
+    window.handlePublicOrEditorUpload = (tab) => {
+      if (state.isEditorLoggedIn) {
+        openStudioModal(tab);
+      } else {
+        showToast('Upload ചെയ്യുന്നതിനായി ദയവായി Editor Password നൽകി ലോഗിൻ ചെയ്യുക.');
+        handleEditorButtonClick();
+      }
+    };
+
+    window.submitEditorLogin = (e) => {
+      e.preventDefault();
+      const entered = document.getElementById('editor-password-input').value.trim();
+      if (entered === state.editorPassword) {
+        state.isEditorLoggedIn = true;
+        closeModal('editor-login-modal');
+        updateEditorUIState();
+        openStudioModal('article');
+        showToast('എഡിറ്റർ ലോഗിൻ വിജയിച്ചു! ഇപ്പോൾ രചനകൾ പ്രസിദ്ധീകരിക്കാം.');
+      } else {
+        document.getElementById('editor-login-error').classList.remove('hidden');
+      }
+    };
+
+    window.logoutEditor = () => {
+      state.isEditorLoggedIn = false;
+      updateEditorUIState();
+      showToast('എഡിറ്റർ ലോഗൗട്ട് ചെയ്തു.');
+    };
+
+    function updateEditorUIState() {
+      const btnLabel = document.getElementById('editor-btn-label');
+      const lockIcon = document.getElementById('editor-lock-icon');
+      const banner = document.getElementById('editor-toolbar-banner');
+
+      if (state.isEditorLoggedIn) {
+        btnLabel.textContent = 'Editor Studio';
+        lockIcon.setAttribute('data-lucide', 'unlock');
+        banner.classList.remove('hidden');
+      } else {
+        btnLabel.textContent = 'Editor Login';
+        lockIcon.setAttribute('data-lucide', 'lock');
+        banner.classList.add('hidden');
+      }
+      renderAll();
+    }
+
+    window.openStudioModal = (tab = 'article') => {
+      document.getElementById('editor-studio-modal').classList.remove('hidden');
+      switchStudioTab(tab);
+    };
+
+    window.switchStudioTab = (tab) => {
+      ['article', 'poster', 'video', 'manage'].forEach(t => {
+        document.getElementById(`studio-form-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-btn-${t}`);
+        btn.classList.remove('bg-cream-50', 'text-crimson-600', 'border-t-2', 'border-crimson-600');
+        btn.classList.add('text-charcoal-800');
+      });
+
+      document.getElementById(`studio-form-${tab}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-btn-${tab}`);
+      activeBtn.classList.add('bg-cream-50', 'text-crimson-600', 'border-t-2', 'border-crimson-600');
+      activeBtn.classList.remove('text-charcoal-800');
+    };
+
+    // File Reader Helper (Converts uploaded image/PDF to Data URL)
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve('');
+        if (file.size > 900 * 1024) {
+          showToast('ഫയൽ വലുപ്പം 900KB-ൽ താഴെയായിരിക്കുന്നതാണ് ഉചിതം.');
+        }
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // 1. Publish Article (Copy/Paste + Optional PDF Attachment)
+    window.publishArticleSubmit = async (e) => {
+      e.preventDefault();
+      const category = document.getElementById('art-category').value;
+      const author = document.getElementById('art-author').value.trim();
+      const title = document.getElementById('art-title').value.trim();
+      const excerpt = document.getElementById('art-excerpt').value.trim();
+      const content = document.getElementById('art-content').value.trim();
+      const featured = document.getElementById('art-featured').checked;
+
+      const imgFile = document.getElementById('art-image-file').files[0];
+      const imgUrl = document.getElementById('art-image-url').value.trim();
+      const pdfFile = document.getElementById('art-pdf-file').files[0];
+
+      let finalImage = imgUrl || 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=80';
+      if (imgFile) {
+        finalImage = await readFileAsDataURL(imgFile);
+      }
+
+      let pdfData = '';
+      let pdfName = '';
+      if (pdfFile) {
+        pdfData = await readFileAsDataURL(pdfFile);
+        pdfName = pdfFile.name;
+      }
+
+      const newArticle = {
+        category,
+        author,
+        title,
+        excerpt,
+        content,
+        featured,
+        image: finalImage,
+        pdfData,
+        pdfName,
+        date: new Date().toLocaleDateString('ml-IN', { year: 'numeric', month: 'long', day: 'numeric' }),
+        createdAt: Date.now()
+      };
+
+      if (featured) {
+        state.articles.forEach(a => a.featured = false);
+      }
+
+      if (state.db && state.user) {
+        await addDoc(collection(state.db, 'artifacts', state.appId, 'public', 'data', 'articles'), newArticle);
+      } else {
+        state.articles.unshift({ id: 'local-' + Date.now(), ...newArticle });
+        renderAll();
+      }
+
+      e.target.reset();
+      closeModal('editor-studio-modal');
+      showToast('പുതിയ രചന വിജയകരമായി പ്രസിദ്ധീകരിച്ചു!');
+    };
+
+    // 2. Publish News & PDF Poster
+    window.publishPosterSubmit = async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('poster-title').value.trim();
+      const desc = document.getElementById('poster-desc').value.trim();
+      const pdfFile = document.getElementById('poster-pdf-file').files[0];
+      const thumbFile = document.getElementById('poster-thumb-file').files[0];
+
+      const pdfData = pdfFile ? await readFileAsDataURL(pdfFile) : '';
+      const thumbData = thumbFile
+        ? await readFileAsDataURL(thumbFile)
+        : 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80';
+
+      const newPoster = {
+        title,
+        desc,
+        pdfData,
+        pdfName: pdfFile ? pdfFile.name : 'News_Bulletin.pdf',
+        thumb: thumbData,
+        date: new Date().toLocaleDateString('ml-IN', { year: 'numeric', month: 'long', day: 'numeric' }),
+        createdAt: Date.now()
+      };
+
+      if (state.db && state.user) {
+        await addDoc(collection(state.db, 'artifacts', state.appId, 'public', 'data', 'posters'), newPoster);
+      } else {
+        state.posters.unshift({ id: 'poster-' + Date.now(), ...newPoster });
+        renderPosters();
+      }
+
+      e.target.reset();
+      closeModal('editor-studio-modal');
+      showToast('വാർത്ത / PDF പോസ്റ്റർ പ്രസിദ്ധീകരിച്ചു!');
+    };
+
+    // 3. Publish Video (YouTube URL or Mobile Camera File)
+    window.publishVideoSubmit = async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('vid-title').value.trim();
+      const desc = document.getElementById('vid-desc').value.trim();
+      const ytUrl = document.getElementById('vid-youtube-url').value.trim();
+      const mobileFile = document.getElementById('vid-mobile-file').files[0];
+
+      if (!ytUrl && !mobileFile) {
+        showToast('ദയവായി YouTube ലിങ്ക് നൽകുകയോ Mobile വീഡിയോ തിരഞ്ഞെടുക്കുകയോ ചെയ്യുക.');
+        return;
+      }
+
+      let newVideo = {
+        title,
+        desc,
+        createdAt: Date.now()
+      };
+
+      if (mobileFile) {
+        const objectUrl = URL.createObjectURL(mobileFile);
+        newVideo.type = 'local-video';
+        newVideo.videoSrc = objectUrl;
+        state.videos.unshift({ id: 'vid-' + Date.now(), ...newVideo });
+        renderVideos();
+      } else {
+        const embedId = extractYouTubeId(ytUrl);
+        newVideo.type = 'youtube';
+        newVideo.url = ytUrl;
+        newVideo.embedId = embedId;
+
+        if (state.db && state.user) {
+          await addDoc(collection(state.db, 'artifacts', state.appId, 'public', 'data', 'videos'), newVideo);
+        } else {
+          state.videos.unshift({ id: 'vid-' + Date.now(), ...newVideo });
+          renderVideos();
+        }
+      }
+
+      e.target.reset();
+      closeModal('editor-studio-modal');
+      showToast('വീഡിയോ ഗാലറിയിൽ ചേർത്തു!');
+    };
+
+    function extractYouTubeId(url) {
+      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : '';
+    }
+
+    // 4. Manage Posts & Password
+    function renderManageList() {
+      const list = document.getElementById('manage-posts-list');
+      if (!list) return;
+      const cloudItems = state.articles.filter(a => a.isCloud);
+      if (cloudItems.length === 0) {
+        list.innerHTML = `<p class="text-xs text-charcoal-800/70">പുതുതായി പ്രസിദ്ധീകരിച്ച രചനകൾ ഇവിടെ കാണാം.</p>`;
+        return;
+      }
+      list.innerHTML = cloudItems.map(item => `
+        <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-cream-300 text-xs">
+          <div class="truncate pr-3">
+            <span class="font-bold text-crimson-600">[${item.category}]</span>
+            <span class="font-semibold text-charcoal-900 ml-1">${item.title}</span>
+          </div>
+          <button onclick="deleteCloudItem('articles', '${item.id}')" class="bg-crimson-600 text-white px-2.5 py-1 rounded-lg font-bold shrink-0 cursor-pointer">
+            Delete
+          </button>
+        </div>
+      `).join('');
+    }
+
+    window.deleteCloudItem = async (colName, docId) => {
+      if (!state.db || !state.user) return;
+      await deleteDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', colName, docId));
+      showToast('നീക്കം ചെയ്തു.');
+    };
+
+    window.updateEditorPassword = async () => {
+      const newPass = document.getElementById('new-editor-password').value.trim();
+      if (newPass.length < 4) {
+        showToast('കുറഞ്ഞത് 4 അക്ഷരങ്ങളുള്ള പാസ്‌വേഡ് നൽകുക.');
+        return;
+      }
+      state.editorPassword = newPass;
+      if (state.db && state.user) {
+        const metaRef = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'magazine_meta', 'stats');
+        await setDoc(metaRef, { editorPassword: newPass }, { merge: true });
+      }
+      document.getElementById('new-editor-password').value = '';
+      showToast('എഡിറ്റർ പാസ്‌വേഡ് വിജയകരമായി മാറ്റി!');
+    };
+
+    // Clipboard & Toast Helpers
+    window.copyText = (text, msg) => {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(msg);
+    };
+
+    window.copyFullPageHTML = () => {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      copyText(fullHtml, 'പൂർണ്ണ HTML കോഡ് ക്ലിപ്ബോർഡിലേക്ക് കോപ്പി ചെയ്തു!');
+    };
+
+    window.showToast = (message) => {
+      const toast = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3600);
+    };
+
+    // Start Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
