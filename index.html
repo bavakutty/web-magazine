@@ -136,7 +136,7 @@
         <div class="flex items-center gap-1.5 bg-charcoal-800 px-3 py-1 rounded-full border border-white/10" title="ആകെ സന്ദർശകർ / Total Magazine Visitors">
           <i data-lucide="eye" class="w-3.5 h-3.5 text-crimson-600"></i>
           <span class="text-cream-200 text-xs">സന്ദർശകർ:</span>
-          <span id="visitor-count" class="font-bold text-white tracking-wider">1,428</span>
+          <span id="visitor-count" class="font-bold text-white tracking-wider">1,429</span>
         </div>
 
         <!-- Editor Login / Studio Trigger -->
@@ -154,19 +154,20 @@
       <!-- Brand Identity Row -->
       <div class="py-4 sm:py-5 flex flex-col xl:flex-row items-center justify-between gap-4">
         <a href="#" onclick="resetToHome(event)" class="flex items-center gap-3.5 sm:gap-4 group text-center sm:text-left">
-          <!-- Custom Editorial Emblem SVG -->
-          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-charcoal-900 border-2 border-crimson-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
-            <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Open Book Pages -->
+          <!-- Logo Image with Clean Styling and Graceful Fallback -->
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-charcoal-900 border-2 border-crimson-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0 overflow-hidden">
+            <img
+              id="masthead-logo-img"
+              src="https://placehold.co/128x128/141414/FAF7F2?text=BTK&font=playfair"
+              alt="ബുക്ക് ടോക്ക് കേരള (BookTalk Kerala) Logo"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; document.getElementById('masthead-logo-fallback').classList.remove('hidden');"
+            />
+            <svg id="masthead-logo-fallback" class="hidden w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M8 13C8 11.8954 8.89543 11 10 11H21C22.6569 11 24 12.3431 24 14V36C24 34.3431 22.6569 33 21 33H10C8.89543 33 8 32.1046 8 31V13Z" fill="#FAF7F2"/>
               <path d="M40 13C40 11.8954 39.1046 11 38 11H27C25.3431 11 24 12.3431 24 14V36C24 34.3431 25.3431 33 27 33H38C39.1046 33 40 32.1046 40 31V13Z" fill="#FAF7F2"/>
-              <!-- Crimson Bookmark & Quill Accent -->
               <path d="M27 11H32V23L29.5 20.8L27 23V11Z" fill="#C8102E"/>
-              <path d="M12 17H20M12 22H20M12 27H18" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
-              <path d="M28 27H36" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
-              <!-- Microphone / Talk Wave Circle -->
               <circle cx="36" cy="34" r="7" fill="#C8102E" stroke="#141414" stroke-width="2"/>
-              <path d="M34 34H38M36 32V36" stroke="#FAF7F2" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
           </div>
           <div>
@@ -470,10 +471,6 @@
             <a href="#about-us-section" class="text-xs font-semibold text-crimson-500 hover:text-white underline">
               ഞങ്ങളെക്കുറിച്ച് കൂടുതൽ വായിക്കുക →
             </a>
-            <button onclick="copyFullPageHTML()" class="inline-flex items-center gap-1.5 bg-charcoal-800 hover:bg-crimson-600 text-cream-100 text-xs font-medium px-3 py-1.5 rounded-lg border border-white/10 transition cursor-pointer" title="Copy Complete HTML Source Code">
-              <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
-              Copy Complete HTML Code
-            </button>
           </div>
         </div>
 
@@ -494,13 +491,13 @@
             <div class="flex items-center justify-between gap-2 bg-charcoal-900 p-3 rounded-xl border border-white/10">
               <div class="flex items-center gap-2.5 min-w-0">
                 <i data-lucide="mail" class="w-4 h-4 text-crimson-600 shrink-0"></i>
-                <a href="mailto:madhyamapadanakendram@gmail.com" class="text-xs sm:text-sm text-white hover:text-crimson-600 truncate font-medium">
+                <a href="mailto:madhyamapadanakendram@gmail.com?subject=BookTalk%20Kerala%20Submission" class="text-xs sm:text-sm text-white hover:text-crimson-600 truncate font-medium underline">
                   madhyamapadanakendram@gmail.com
                 </a>
               </div>
-              <button onclick="copyText('madhyamapadanakendram@gmail.com', 'ഇമെയിൽ വിലാസം കോപ്പി ചെയ്തു!')" class="text-xs bg-white/10 hover:bg-crimson-600 text-white px-2.5 py-1 rounded-lg transition shrink-0 cursor-pointer">
-                Copy
-              </button>
+              <a href="mailto:madhyamapadanakendram@gmail.com?subject=BookTalk%20Kerala%20Submission" class="text-xs bg-crimson-600 hover:bg-crimson-700 text-white px-2.5 py-1 rounded-lg transition shrink-0 font-semibold">
+                Send Mail
+              </a>
             </div>
 
             <!-- WhatsApp -->
@@ -902,9 +899,14 @@
           </div>
         </div>
 
-        <div>
-          <h4 class="font-bold text-sm text-charcoal-900 mb-3">പ്രസിദ്ധീകരിച്ച രചനകൾ നിയന്ത്രിക്കുക (Delete Posts)</h4>
-          <div id="manage-posts-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+        <div class="space-y-4">
+          <h4 class="font-bold text-sm text-charcoal-900">പ്രസിദ്ധീകരിച്ച രചനകൾ (Delete Writings)</h4>
+          <div id="manage-posts-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <h4 class="font-bold text-sm text-charcoal-900 pt-2">വാർത്തകൾ / PDF പോസ്റ്ററുകൾ & വീഡിയോകൾ നിയന്ത്രിക്കുക</h4>
+          <div id="manage-media-list" class="space-y-2 max-h-48 overflow-y-auto pr-1">
             <!-- Rendered dynamically -->
           </div>
         </div>
@@ -1088,7 +1090,7 @@
       searchQuery: '',
       isEditorLoggedIn: false,
       editorPassword: 'booktalk2026',
-      visitorCount: 1428,
+      visitorCount: 1429,
       readerFontSize: 19,
       currentArticle: null,
       db: null,
@@ -1096,11 +1098,80 @@
       appId: typeof __app_id !== 'undefined' ? __app_id : 'booktalk-kerala-mag'
     };
 
-    // Initialize Firebase Persistence (Following strict rules)
+    const STORAGE_KEYS = {
+      articles: 'btk_published_articles_v1',
+      posters: 'btk_published_posters_v1',
+      videos: 'btk_published_videos_v1',
+      visitors: 'btk_visitor_count_v1',
+      password: 'btk_editor_password_v1'
+    };
+
+    function saveLocalCollection(key, items) {
+      try {
+        localStorage.setItem(key, JSON.stringify(items));
+      } catch (err) {
+        console.warn('Could not write to localStorage:', err);
+      }
+    }
+
+    function loadLocalCollection(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function mergeWithDefaults(customItems, defaultItems) {
+      const map = new Map();
+      customItems.forEach(item => {
+        if (item && item.id) {
+          map.set(item.id, { ...item, isCustom: true });
+        }
+      });
+      defaultItems.forEach(item => {
+        if (!map.has(item.id)) {
+          map.set(item.id, { ...item, isCustom: false });
+        }
+      });
+      const customList = Array.from(map.values())
+        .filter(i => i.isCustom)
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const defaultList = Array.from(map.values()).filter(i => !i.isCustom);
+      return [...customList, ...defaultList];
+    }
+
+    function updateVisitorDisplay(count) {
+      const validCount = Number.isFinite(Number(count)) && Number(count) >= 1429 ? Number(count) : 1429;
+      state.visitorCount = validCount;
+      const el = document.getElementById('visitor-count');
+      if (el) {
+        el.textContent = validCount.toLocaleString('en-IN');
+      }
+    }
+
+    // Initialize Firebase Persistence + Reliable Local Fallback
     async function initFirebase() {
+      const savedPass = localStorage.getItem(STORAGE_KEYS.password);
+      if (savedPass) state.editorPassword = savedPass;
+
+      const localArticles = loadLocalCollection(STORAGE_KEYS.articles);
+      const localPosters = loadLocalCollection(STORAGE_KEYS.posters);
+      const localVideos = loadLocalCollection(STORAGE_KEYS.videos);
+      state.articles = mergeWithDefaults(localArticles, DEFAULT_ARTICLES);
+      state.posters = mergeWithDefaults(localPosters, DEFAULT_POSTERS);
+      state.videos = mergeWithDefaults(localVideos, DEFAULT_VIDEOS);
+
+      // Increment visitor counter starting at 1429 on visit
+      const storedVisitors = parseInt(localStorage.getItem(STORAGE_KEYS.visitors) || '1429', 10);
+      const nextLocalVisitors = (Number.isFinite(storedVisitors) && storedVisitors >= 1429 ? storedVisitors : 1429) + 1;
+      localStorage.setItem(STORAGE_KEYS.visitors, String(nextLocalVisitors));
+      updateVisitorDisplay(nextLocalVisitors);
+      renderAll();
+
       try {
         if (typeof __firebase_config === 'undefined') {
-          setupLocalFallback();
           return;
         }
         const firebaseConfig = JSON.parse(__firebase_config);
@@ -1119,11 +1190,11 @@
 
         if (!state.user) return;
 
-        // 1. Visitor Counter & Settings Sync
+        // 1. Visitor Counter & Settings Sync starting at 1429
         const metaRef = doc(db, 'artifacts', state.appId, 'public', 'data', 'magazine_meta', 'stats');
         const metaSnap = await getDoc(metaRef);
         if (!metaSnap.exists()) {
-          await setDoc(metaRef, { visitors: 1429, editorPassword: 'booktalk2026' });
+          await setDoc(metaRef, { visitors: nextLocalVisitors, editorPassword: state.editorPassword });
         } else {
           await setDoc(metaRef, { visitors: increment(1) }, { merge: true });
         }
@@ -1131,25 +1202,34 @@
         onSnapshot(metaRef, (snap) => {
           if (snap.exists()) {
             const data = snap.data();
-            if (data.visitors) {
-              state.visitorCount = data.visitors;
-              document.getElementById('visitor-count').textContent = state.visitorCount.toLocaleString('en-IN');
+            if (typeof data.visitors === 'number') {
+              const syncedCount = Math.max(data.visitors, nextLocalVisitors);
+              localStorage.setItem(STORAGE_KEYS.visitors, String(syncedCount));
+              updateVisitorDisplay(syncedCount);
             }
             if (data.editorPassword) {
               state.editorPassword = data.editorPassword;
+              localStorage.setItem(STORAGE_KEYS.password, data.editorPassword);
             }
           }
         }, (err) => console.error('Meta listener error:', err));
 
-        // 2. Sync Published Articles from Firestore
+        // 2. Sync Published Articles from Firestore & merge with local/defaults
         const articlesCol = collection(db, 'artifacts', state.appId, 'public', 'data', 'articles');
         onSnapshot(articlesCol, (snapshot) => {
           const cloudArticles = [];
           snapshot.forEach((docSnap) => {
-            cloudArticles.push({ id: docSnap.id, ...docSnap.data(), isCloud: true });
+            cloudArticles.push({ id: docSnap.id, ...docSnap.data(), isCloud: true, isCustom: true });
           });
-          cloudArticles.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          state.articles = [...cloudArticles, ...DEFAULT_ARTICLES];
+          const currentLocal = loadLocalCollection(STORAGE_KEYS.articles);
+          const mergedCustom = [...cloudArticles];
+          currentLocal.forEach(locItem => {
+            if (!mergedCustom.some(c => c.id === locItem.id)) {
+              mergedCustom.push({ ...locItem, isCustom: true });
+            }
+          });
+          saveLocalCollection(STORAGE_KEYS.articles, mergedCustom);
+          state.articles = mergeWithDefaults(mergedCustom, DEFAULT_ARTICLES);
           renderAll();
         }, (err) => console.error('Articles sync error:', err));
 
@@ -1158,11 +1238,19 @@
         onSnapshot(postersCol, (snapshot) => {
           const cloudPosters = [];
           snapshot.forEach((docSnap) => {
-            cloudPosters.push({ id: docSnap.id, ...docSnap.data(), isCloud: true });
+            cloudPosters.push({ id: docSnap.id, ...docSnap.data(), isCloud: true, isCustom: true });
           });
-          cloudPosters.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          state.posters = [...cloudPosters, ...DEFAULT_POSTERS];
+          const currentLocal = loadLocalCollection(STORAGE_KEYS.posters);
+          const mergedCustom = [...cloudPosters];
+          currentLocal.forEach(locItem => {
+            if (!mergedCustom.some(c => c.id === locItem.id)) {
+              mergedCustom.push({ ...locItem, isCustom: true });
+            }
+          });
+          saveLocalCollection(STORAGE_KEYS.posters, mergedCustom);
+          state.posters = mergeWithDefaults(mergedCustom, DEFAULT_POSTERS);
           renderPosters();
+          renderManageList();
         }, (err) => console.error('Posters sync error:', err));
 
         // 4. Sync Video Gallery
@@ -1170,22 +1258,31 @@
         onSnapshot(videosCol, (snapshot) => {
           const cloudVideos = [];
           snapshot.forEach((docSnap) => {
-            cloudVideos.push({ id: docSnap.id, ...docSnap.data(), isCloud: true });
+            cloudVideos.push({ id: docSnap.id, ...docSnap.data(), isCloud: true, isCustom: true });
           });
-          cloudVideos.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          state.videos = [...cloudVideos, ...DEFAULT_VIDEOS];
+          const currentLocal = loadLocalCollection(STORAGE_KEYS.videos);
+          const mergedCustom = [...cloudVideos];
+          currentLocal.forEach(locItem => {
+            if (!mergedCustom.some(c => c.id === locItem.id)) {
+              mergedCustom.push({ ...locItem, isCustom: true });
+            }
+          });
+          saveLocalCollection(STORAGE_KEYS.videos, mergedCustom);
+          state.videos = mergeWithDefaults(mergedCustom, DEFAULT_VIDEOS);
           renderVideos();
+          renderManageList();
         }, (err) => console.error('Videos sync error:', err));
 
       } catch (e) {
-        console.warn('Running in offline editorial mode:', e);
-        setupLocalFallback();
+        console.warn('Running in local persistent editorial mode:', e);
       }
     }
 
     function setupLocalFallback() {
-      state.visitorCount += 1;
-      document.getElementById('visitor-count').textContent = state.visitorCount.toLocaleString('en-IN');
+      const storedVisitors = parseInt(localStorage.getItem(STORAGE_KEYS.visitors) || '1429', 10);
+      const nextCount = (Number.isFinite(storedVisitors) && storedVisitors >= 1429 ? storedVisitors : 1429) + 1;
+      localStorage.setItem(STORAGE_KEYS.visitors, String(nextCount));
+      updateVisitorDisplay(nextCount);
       renderAll();
     }
 
@@ -1358,9 +1455,10 @@
                 <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
               </button>
 
-              ${state.isEditorLoggedIn && art.isCloud ? `
-                <button onclick="deleteCloudItem('articles', '${art.id}')" class="text-xs text-charcoal-800/60 hover:text-crimson-600 p-1 cursor-pointer" title="Delete">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+              ${state.isEditorLoggedIn ? `
+                <button onclick="deleteWriting('${art.id}')" class="inline-flex items-center gap-1 text-xs font-semibold text-crimson-600 hover:bg-crimson-600 hover:text-white px-2.5 py-1 rounded-lg transition cursor-pointer" title="Delete Writing">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>Delete</span>
                 </button>
               ` : ''}
             </div>
@@ -1714,7 +1812,9 @@
         pdfName = pdfFile.name;
       }
 
+      const generatedId = 'art-' + Date.now();
       const newArticle = {
+        id: generatedId,
         category,
         author,
         title,
@@ -1725,23 +1825,39 @@
         pdfData,
         pdfName,
         date: new Date().toLocaleDateString('ml-IN', { year: 'numeric', month: 'long', day: 'numeric' }),
-        createdAt: Date.now()
+        createdAt: Date.now(),
+        isCustom: true
       };
 
       if (featured) {
         state.articles.forEach(a => a.featured = false);
       }
 
+      // Always save to localStorage so refresh immediately shows uploaded writings
+      const existingLocal = loadLocalCollection(STORAGE_KEYS.articles).filter(a => a.id !== generatedId);
+      if (featured) {
+        existingLocal.forEach(a => a.featured = false);
+      }
+      const updatedLocal = [newArticle, ...existingLocal];
+      saveLocalCollection(STORAGE_KEYS.articles, updatedLocal);
+      state.articles = mergeWithDefaults(updatedLocal, DEFAULT_ARTICLES);
+      renderAll();
+
       if (state.db && state.user) {
-        await addDoc(collection(state.db, 'artifacts', state.appId, 'public', 'data', 'articles'), newArticle);
-      } else {
-        state.articles.unshift({ id: 'local-' + Date.now(), ...newArticle });
-        renderAll();
+        try {
+          const docRef = await addDoc(collection(state.db, 'artifacts', state.appId, 'public', 'data', 'articles'), newArticle);
+          const syncedLocal = loadLocalCollection(STORAGE_KEYS.articles).map(item =>
+            item.id === generatedId ? { ...item, cloudId: docRef.id, isCloud: true } : item
+          );
+          saveLocalCollection(STORAGE_KEYS.articles, syncedLocal);
+        } catch (err) {
+          console.warn('Firestore write fallback to localStorage:', err);
+        }
       }
 
       e.target.reset();
       closeModal('editor-studio-modal');
-      showToast('പുതിയ രചന വിജയകരമായി പ്രസിദ്ധീകരിച്ചു!');
+      showToast('പുതിയ രചന വിജയകരമായി പ്രസിദ്ധീകരിച്ചു! (Refresh ചെയ്താലും നിലനിൽക്കും)');
     };
 
     // 2. Publish News & PDF Poster
@@ -1757,21 +1873,35 @@
         ? await readFileAsDataURL(thumbFile)
         : 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80';
 
+      const generatedId = 'poster-' + Date.now();
       const newPoster = {
+        id: generatedId,
         title,
         desc,
         pdfData,
         pdfName: pdfFile ? pdfFile.name : 'News_Bulletin.pdf',
         thumb: thumbData,
         date: new Date().toLocaleDateString('ml-IN', { year: 'numeric', month: 'long', day: 'numeric' }),
-        createdAt: Date.now()
+        createdAt: Date.now(),
+        isCustom: true
       };
 
+      const updatedLocal = [newPoster, ...loadLocalCollection(STORAGE_KEYS.posters)];
+      saveLocalCollection(STORAGE_KEYS.posters, updatedLocal);
+      state.posters = mergeWithDefaults(updatedLocal, DEFAULT_POSTERS);
+      renderPosters();
+      renderManageList();
+
       if (state.db && state.user) {
-        await addDoc(collection(state.db, 'artifacts', state.appId, 'public', 'data', 'posters'), newPoster);
-      } else {
-        state.posters.unshift({ id: 'poster-' + Date.now(), ...newPoster });
-        renderPosters();
+        try {
+          const docRef = await addDoc(collection(state.db, 'artifacts', state.appId, 'public', 'data', 'posters'), newPoster);
+          const syncedLocal = loadLocalCollection(STORAGE_KEYS.posters).map(item =>
+            item.id === generatedId ? { ...item, cloudId: docRef.id, isCloud: true } : item
+          );
+          saveLocalCollection(STORAGE_KEYS.posters, syncedLocal);
+        } catch (err) {
+          console.warn('Poster cloud save fallback:', err);
+        }
       }
 
       e.target.reset();
@@ -1792,29 +1922,41 @@
         return;
       }
 
+      const generatedId = 'vid-' + Date.now();
       let newVideo = {
+        id: generatedId,
         title,
         desc,
-        createdAt: Date.now()
+        createdAt: Date.now(),
+        isCustom: true
       };
 
       if (mobileFile) {
-        const objectUrl = URL.createObjectURL(mobileFile);
+        const videoDataUrl = await readFileAsDataURL(mobileFile);
         newVideo.type = 'local-video';
-        newVideo.videoSrc = objectUrl;
-        state.videos.unshift({ id: 'vid-' + Date.now(), ...newVideo });
-        renderVideos();
+        newVideo.videoSrc = videoDataUrl;
       } else {
         const embedId = extractYouTubeId(ytUrl);
         newVideo.type = 'youtube';
         newVideo.url = ytUrl;
         newVideo.embedId = embedId;
+      }
 
-        if (state.db && state.user) {
-          await addDoc(collection(state.db, 'artifacts', state.appId, 'public', 'data', 'videos'), newVideo);
-        } else {
-          state.videos.unshift({ id: 'vid-' + Date.now(), ...newVideo });
-          renderVideos();
+      const updatedLocal = [newVideo, ...loadLocalCollection(STORAGE_KEYS.videos)];
+      saveLocalCollection(STORAGE_KEYS.videos, updatedLocal);
+      state.videos = mergeWithDefaults(updatedLocal, DEFAULT_VIDEOS);
+      renderVideos();
+      renderManageList();
+
+      if (state.db && state.user && newVideo.type !== 'local-video') {
+        try {
+          const docRef = await addDoc(collection(state.db, 'artifacts', state.appId, 'public', 'data', 'videos'), newVideo);
+          const syncedLocal = loadLocalCollection(STORAGE_KEYS.videos).map(item =>
+            item.id === generatedId ? { ...item, cloudId: docRef.id, isCloud: true } : item
+          );
+          saveLocalCollection(STORAGE_KEYS.videos, syncedLocal);
+        } catch (err) {
+          console.warn('Video cloud save fallback:', err);
         }
       }
 
@@ -1829,31 +1971,112 @@
       return match ? match[1] : '';
     }
 
-    // 4. Manage Posts & Password
+    // 4. Manage Posts, Delete Writings & Password
     function renderManageList() {
       const list = document.getElementById('manage-posts-list');
+      const mediaList = document.getElementById('manage-media-list');
       if (!list) return;
-      const cloudItems = state.articles.filter(a => a.isCloud);
-      if (cloudItems.length === 0) {
-        list.innerHTML = `<p class="text-xs text-charcoal-800/70">പുതുതായി പ്രസിദ്ധീകരിച്ച രചനകൾ ഇവിടെ കാണാം.</p>`;
-        return;
-      }
-      list.innerHTML = cloudItems.map(item => `
-        <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-cream-300 text-xs">
-          <div class="truncate pr-3">
-            <span class="font-bold text-crimson-600">[${item.category}]</span>
-            <span class="font-semibold text-charcoal-900 ml-1">${item.title}</span>
+
+      if (state.articles.length === 0) {
+        list.innerHTML = `<p class="text-xs text-charcoal-800/70">രചനകൾ ഒന്നും ലഭ്യമല്ല.</p>`;
+      } else {
+        list.innerHTML = state.articles.map(item => `
+          <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-cream-300 text-xs gap-2">
+            <div class="truncate pr-2">
+              <span class="font-bold text-crimson-600">[${item.category}]</span>
+              <span class="font-semibold text-charcoal-900 ml-1">${item.title}</span>
+            </div>
+            <button onclick="deleteWriting('${item.id}')" class="inline-flex items-center gap-1 bg-crimson-600 hover:bg-crimson-700 text-white px-3 py-1.5 rounded-lg font-bold shrink-0 cursor-pointer">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Delete</span>
+            </button>
           </div>
-          <button onclick="deleteCloudItem('articles', '${item.id}')" class="bg-crimson-600 text-white px-2.5 py-1 rounded-lg font-bold shrink-0 cursor-pointer">
-            Delete
-          </button>
-        </div>
-      `).join('');
+        `).join('');
+      }
+
+      if (mediaList) {
+        const customMedia = [
+          ...state.posters.filter(p => p.isCustom).map(p => ({ ...p, col: 'posters', label: 'PDF പോസ്റ്റർ' })),
+          ...state.videos.filter(v => v.isCustom).map(v => ({ ...v, col: 'videos', label: 'വീഡിയോ' }))
+        ];
+        if (customMedia.length === 0) {
+          mediaList.innerHTML = `<p class="text-xs text-charcoal-800/70">പുതുതായി ചേർത്ത പോസ്റ്ററുകളോ വീഡിയോകളോ ഇല്ല.</p>`;
+        } else {
+          mediaList.innerHTML = customMedia.map(m => `
+            <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-cream-300 text-xs gap-2">
+              <div class="truncate pr-2">
+                <span class="font-bold text-charcoal-900">[${m.label}]</span>
+                <span class="font-medium text-charcoal-800 ml-1">${m.title}</span>
+              </div>
+              <button onclick="deleteCloudItem('${m.col}', '${m.id}')" class="bg-charcoal-900 hover:bg-crimson-600 text-white px-2.5 py-1 rounded-lg font-bold shrink-0 cursor-pointer">
+                Delete
+              </button>
+            </div>
+          `).join('');
+        }
+      }
+      lucide.createIcons();
     }
 
-    window.deleteCloudItem = async (colName, docId) => {
-      if (!state.db || !state.user) return;
-      await deleteDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', colName, docId));
+    window.deleteWriting = async (articleId) => {
+      if (!state.isEditorLoggedIn) {
+        showToast('രചന Delete ചെയ്യാൻ Editor Password നൽകി ലോഗിൻ ചെയ്യുക.');
+        handleEditorButtonClick();
+        return;
+      }
+
+      const target = state.articles.find(a => a.id === articleId);
+      const localItems = loadLocalCollection(STORAGE_KEYS.articles);
+      const matchedLocal = localItems.find(a => a.id === articleId);
+      const remainingLocal = localItems.filter(a => a.id !== articleId);
+      saveLocalCollection(STORAGE_KEYS.articles, remainingLocal);
+
+      state.articles = state.articles.filter(a => a.id !== articleId);
+      if (state.articles.length > 0 && !state.articles.some(a => a.featured)) {
+        state.articles[0].featured = true;
+      }
+
+      if (state.db && state.user) {
+        const firestoreId = (matchedLocal && matchedLocal.cloudId) || (target && target.isCloud ? target.id : null);
+        if (firestoreId) {
+          try {
+            await deleteDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'articles', firestoreId));
+          } catch (err) {
+            console.warn('Firestore delete error:', err);
+          }
+        }
+      }
+
+      renderAll();
+      showToast('രചന വിജയകരമായി Delete ചെയ്തു!');
+    };
+
+    window.deleteCloudItem = async (colName, itemId) => {
+      if (!state.isEditorLoggedIn) return;
+      const storageKey = colName === 'posters' ? STORAGE_KEYS.posters : STORAGE_KEYS.videos;
+      const localItems = loadLocalCollection(storageKey);
+      const matchedLocal = localItems.find(i => i.id === itemId);
+      const remainingLocal = localItems.filter(i => i.id !== itemId);
+      saveLocalCollection(storageKey, remainingLocal);
+
+      if (colName === 'posters') {
+        state.posters = mergeWithDefaults(remainingLocal, DEFAULT_POSTERS);
+        renderPosters();
+      } else if (colName === 'videos') {
+        state.videos = mergeWithDefaults(remainingLocal, DEFAULT_VIDEOS);
+        renderVideos();
+      }
+
+      if (state.db && state.user) {
+        const firestoreId = (matchedLocal && matchedLocal.cloudId) || itemId;
+        try {
+          await deleteDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', colName, firestoreId));
+        } catch (err) {
+          console.warn('Delete error:', err);
+        }
+      }
+
+      renderManageList();
       showToast('നീക്കം ചെയ്തു.');
     };
 
@@ -1864,6 +2087,7 @@
         return;
       }
       state.editorPassword = newPass;
+      localStorage.setItem(STORAGE_KEYS.password, newPass);
       if (state.db && state.user) {
         const metaRef = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'magazine_meta', 'stats');
         await setDoc(metaRef, { editorPassword: newPass }, { merge: true });
@@ -1881,11 +2105,6 @@
       document.execCommand('copy');
       document.body.removeChild(temp);
       showToast(msg);
-    };
-
-    window.copyFullPageHTML = () => {
-      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      copyText(fullHtml, 'പൂർണ്ണ HTML കോഡ് ക്ലിപ്ബോർഡിലേക്ക് കോപ്പി ചെയ്തു!');
     };
 
     window.showToast = (message) => {
