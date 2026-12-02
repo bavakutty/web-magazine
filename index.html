@@ -53,7 +53,6 @@
       scroll-behavior: smooth;
     }
 
-    /* Base Editorial Styling & Malayalam Typography Optimization */
     body {
       background-color: #FAF7F2;
       color: #141414;
@@ -62,7 +61,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Generous line-height and letter spacing for Malayalam vowel signs & conjuncts */
     .ml-heading {
       font-family: 'Noto Serif Malayalam', serif;
       line-height: 1.48;
@@ -80,7 +78,6 @@
       line-height: 1.88;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -93,14 +90,12 @@
       border-radius: 9999px;
     }
 
-    /* Subtle Editorial Rule */
     .editorial-divider {
       border-top: 2px solid #141414;
       border-bottom: 1px solid #141414;
       height: 5px;
     }
 
-    /* Modal Backdrop Animation */
     .modal-fade {
       animation: fadeIn 0.22s ease-out forwards;
     }
@@ -109,7 +104,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hide scrollbar for category bar on mobile */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -121,7 +115,7 @@
 </head>
 <body class="bg-cream-100 text-charcoal-900 selection:bg-crimson-600 selection:text-white">
 
-  <!-- Top Utility Bar: Publisher Tagline, Live Visitor Counter & Editor Login -->
+  <!-- Top Utility Bar -->
   <div class="bg-charcoal-900 text-cream-100 text-xs sm:text-sm border-b border-charcoal-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3">
@@ -132,14 +126,17 @@
       </div>
 
       <div class="flex items-center gap-3 sm:gap-4 ml-auto">
-        <!-- Live Visitor Counter Badge -->
+        <div id="cloud-status-badge" class="hidden sm:inline-flex items-center gap-1.5 bg-charcoal-800 px-2.5 py-1 rounded-full border border-white/10 text-[11px] text-emerald-400" title="Firestore Cloud Sync">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span id="cloud-status-text">Cloud Sync</span>
+        </div>
+
         <div class="flex items-center gap-1.5 bg-charcoal-800 px-3 py-1 rounded-full border border-white/10" title="ആകെ സന്ദർശകർ / Total Magazine Visitors">
           <i data-lucide="eye" class="w-3.5 h-3.5 text-crimson-600"></i>
           <span class="text-cream-200 text-xs">സന്ദർശകർ:</span>
           <span id="visitor-count" class="font-bold text-white tracking-wider">1,429</span>
         </div>
 
-        <!-- Editor Login / Studio Trigger -->
         <button id="editor-auth-btn" onclick="handleEditorButtonClick()" class="inline-flex items-center gap-1.5 bg-crimson-600 hover:bg-crimson-700 text-white font-medium px-3 py-1 rounded-full transition shadow-sm text-xs cursor-pointer">
           <i data-lucide="lock" class="w-3.5 h-3.5" id="editor-lock-icon"></i>
           <span id="editor-btn-label">Editor Login</span>
@@ -151,10 +148,8 @@
   <!-- Main Masthead Header -->
   <header class="bg-cream-50 border-b border-cream-300 sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Brand Identity Row -->
       <div class="py-4 sm:py-5 flex flex-col xl:flex-row items-center justify-between gap-4">
         <a href="#" onclick="resetToHome(event)" class="flex items-center gap-3.5 sm:gap-4 group text-center sm:text-left">
-          <!-- Logo Image with Clean Styling and Graceful Fallback -->
           <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-charcoal-900 border-2 border-crimson-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0 overflow-hidden">
             <img
               id="masthead-logo-img"
@@ -185,7 +180,6 @@
           </div>
         </a>
 
-        <!-- Navigation Menu -->
         <nav class="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5">
           <a href="#featured-story-section" class="px-2.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-charcoal-900 hover:bg-cream-200 transition">
             Featured
@@ -213,15 +207,15 @@
   <!-- Main Content Container -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-14">
 
-    <!-- Editor Active Banner (Visible only when Editor is Logged In) -->
+    <!-- Editor Active Banner -->
     <div id="editor-toolbar-banner" class="hidden bg-charcoal-900 text-cream-100 rounded-2xl p-4 sm:p-5 border-l-4 border-crimson-600 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-full bg-crimson-600 flex items-center justify-center shrink-0">
           <i data-lucide="pen-tool" class="w-5 h-5 text-white"></i>
         </div>
         <div>
-          <h3 class="font-bold text-base text-white">എഡിറ്റർ മോഡ് സജീവമാണ് (Editor Mode Active)</h3>
-          <p class="text-xs text-cream-200">പുതിയ രചനകൾ, വാർത്തകൾ, PDF പോസ്റ്ററുകൾ, വീഡിയോകൾ എന്നിവ പ്രസിദ്ധീകരിക്കാം.</p>
+          <h3 class="font-bold text-base text-white">എഡിറ്റർ മോഡ് സജീവമാണ് (Global Firestore Mode)</h3>
+          <p class="text-xs text-cream-200">പ്രസിദ്ധീകരിക്കുന്ന രചനകൾ, വാർത്തകൾ, PDF പോസ്റ്ററുകൾ, വീഡിയോകൾ എന്നിവ എല്ലാ ഡിവൈസുകളിലും കാണാം.</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
@@ -253,20 +247,14 @@
         <div class="hidden sm:block editorial-divider flex-1 ml-4"></div>
       </div>
 
-      <div id="featured-story-container" class="bg-cream-50 rounded-2xl border border-cream-300 overflow-hidden shadow-md grid grid-cols-1 lg:grid-cols-12">
-        <!-- Populated dynamically by JS -->
-      </div>
+      <div id="featured-story-container" class="bg-cream-50 rounded-2xl border border-cream-300 overflow-hidden shadow-md grid grid-cols-1 lg:grid-cols-12"></div>
     </section>
 
     <!-- CATEGORY FILTER BAR & ARTICLES SECTION -->
     <section id="articles-section" class="space-y-6 scroll-mt-28">
       <div class="border-y-2 border-charcoal-900 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <!-- Category Pills -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0" id="category-filter-bar">
-          <!-- Buttons injected via JS: എല്ലാം, കഥ, കവിത, സിനിമ, നിരൂപണം, വിദ്യാഭ്യാസം -->
-        </div>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0" id="category-filter-bar"></div>
 
-        <!-- Search Input -->
         <div class="relative w-full md:w-64 shrink-0">
           <input
             type="text"
@@ -279,20 +267,16 @@
         </div>
       </div>
 
-      <!-- Section Title & Count -->
       <div class="flex items-center justify-between">
         <h2 id="active-category-heading" class="ml-heading text-xl sm:text-2xl font-bold text-charcoal-900">
           എല്ലാ രചനകളും (All Editorial Writings)
         </h2>
         <span id="articles-count-label" class="text-xs sm:text-sm font-medium text-charcoal-800/70 bg-cream-200 px-3 py-1 rounded-full">
-          0 ലേഖനങ്ങൾ
+          0 രചനകൾ
         </span>
       </div>
 
-      <!-- 3-COLUMN EDITORIAL ARTICLE GRID -->
-      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-        <!-- Article Cards rendered here -->
-      </div>
+      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
     </section>
 
     <!-- NEWS & PDF POSTERS SECTION -->
@@ -313,12 +297,10 @@
         </button>
       </div>
 
-      <div id="posters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- News & PDF Posters rendered here -->
-      </div>
+      <div id="posters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- VIDEO GALLERY SECTION (YouTube + Mobile Camera Uploads) -->
+    <!-- VIDEO GALLERY SECTION -->
     <section id="video-gallery-section" class="pt-6 border-t-2 border-charcoal-900 space-y-6 scroll-mt-28">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
@@ -327,7 +309,7 @@
             വീഡിയോ ഗാലറി (Video Gallery)
           </h2>
           <p class="text-sm text-charcoal-800/80 mt-1">
-            മൊബൈൽ ക്യാമറ വീഡിയോകളും YouTube സംവാദങ്ങളും പുസ്തക പരിചയങ്ങളും
+            YouTube സംവാദങ്ങളും പുസ്തക പരിചയങ്ങളും
           </p>
         </div>
 
@@ -341,23 +323,18 @@
             BookTalk - The Big Talk
           </a>
           <button onclick="handlePublicOrEditorUpload('video')" class="inline-flex items-center gap-2 bg-cream-50 hover:bg-cream-200 text-charcoal-900 border border-charcoal-900 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
-            <i data-lucide="camera" class="w-4 h-4 text-crimson-600"></i>
-            വീഡിയോ Upload (Mobile / YouTube)
+            <i data-lucide="video" class="w-4 h-4 text-crimson-600"></i>
+            വീഡിയോ Upload (YouTube Link)
           </button>
         </div>
       </div>
 
-      <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Video Cards rendered here -->
-      </div>
+      <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- ABOUT US SECTION: ഞങ്ങളെക്കുറിച്ച് (About Us)                          -->
-    <!-- ===================================================================== -->
+    <!-- ABOUT US SECTION -->
     <section id="about-us-section" class="pt-8 border-t-2 border-charcoal-900 scroll-mt-28">
       <div class="bg-cream-50 rounded-3xl border border-cream-300 shadow-md overflow-hidden">
-        <!-- Editorial Header Strip -->
         <div class="bg-charcoal-900 text-cream-100 px-6 sm:px-10 py-6 border-b-4 border-crimson-600 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">Since 1997 • Thiruvananthapuram</span>
@@ -371,10 +348,7 @@
           </div>
         </div>
 
-        <!-- Main About Us Editorial Content -->
         <div class="p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-
-          <!-- Left 7 Columns: Historical Narrative & Mission -->
           <div class="lg:col-span-7 space-y-6">
             <div class="ml-body text-base sm:text-[17.5px] text-charcoal-900 space-y-5">
               <p class="first-letter:text-4xl first-letter:font-bold first-letter:text-crimson-600 first-letter:mr-1.5 first-letter:float-left">
@@ -390,7 +364,6 @@
               </p>
             </div>
 
-            <!-- Digital Presence Quick Links Bar -->
             <div class="pt-4 border-t border-cream-300 flex flex-wrap items-center gap-3">
               <a href="https://youtube.com/@ReelAndReadChannel" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-crimson-600 hover:bg-crimson-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition">
                 <i data-lucide="youtube" class="w-4 h-4"></i>
@@ -407,7 +380,6 @@
             </div>
           </div>
 
-          <!-- Right 5 Columns: Leadership & 1997 Heritage Card -->
           <div class="lg:col-span-5 bg-cream-100 rounded-2xl border-2 border-charcoal-900 p-6 sm:p-7 space-y-6 shadow-sm">
             <div class="flex items-center gap-2.5 border-b border-cream-300 pb-3.5">
               <span class="w-9 h-9 rounded-xl bg-crimson-600 text-white flex items-center justify-center shrink-0">
@@ -421,7 +393,6 @@
               </div>
             </div>
 
-            <!-- Current Leadership Box -->
             <div class="bg-cream-50 rounded-xl p-4 sm:p-5 border-l-4 border-crimson-600 shadow-2xs space-y-2.5">
               <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-crimson-600 bg-crimson-600/10 px-2.5 py-0.5 rounded-md">
                 നിലവിലെ നേതൃത്വം
@@ -431,7 +402,6 @@
               </p>
             </div>
 
-            <!-- 1997 Founding Heritage Box -->
             <div class="bg-cream-50 rounded-xl p-4 sm:p-5 border-l-4 border-charcoal-900 shadow-2xs space-y-2.5">
               <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-charcoal-900 bg-cream-200 px-2.5 py-0.5 rounded-md">
                 1997-ലെ സ്ഥാപക പൈതൃകം
@@ -441,19 +411,16 @@
               </p>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER: SUBMISSIONS, SOCIAL LINKS & PUBLISHER INFO -->
+  <!-- FOOTER -->
   <footer id="submissions-footer" class="bg-charcoal-900 text-cream-100 mt-16 border-t-4 border-crimson-600">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-
-        <!-- Column 1: About Publication -->
         <div class="space-y-4">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-lg bg-crimson-600 flex items-center justify-center text-white font-bold text-lg">
@@ -474,7 +441,6 @@
           </div>
         </div>
 
-        <!-- Column 2: Send Your Writings (Email & WhatsApp) -->
         <div class="bg-charcoal-800 rounded-2xl p-6 border border-white/10 space-y-4">
           <span class="inline-block text-xs font-bold uppercase tracking-wider bg-crimson-600 text-white px-2.5 py-1 rounded-md">
             Call for Submissions
@@ -487,7 +453,6 @@
           </p>
 
           <div class="space-y-3 pt-1">
-            <!-- Email -->
             <div class="flex items-center justify-between gap-2 bg-charcoal-900 p-3 rounded-xl border border-white/10">
               <div class="flex items-center gap-2.5 min-w-0">
                 <i data-lucide="mail" class="w-4 h-4 text-crimson-600 shrink-0"></i>
@@ -500,7 +465,6 @@
               </a>
             </div>
 
-            <!-- WhatsApp -->
             <div class="flex items-center justify-between gap-2 bg-charcoal-900 p-3 rounded-xl border border-white/10">
               <div class="flex items-center gap-2.5">
                 <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
@@ -515,7 +479,6 @@
           </div>
         </div>
 
-        <!-- Column 3: Official Social Media Channels -->
         <div class="space-y-4">
           <h3 class="ml-heading text-lg font-bold text-white">
             ഞങ്ങളുടെ ചാനലുകളും സോഷ്യൽ മീഡിയയും
@@ -525,7 +488,6 @@
           </p>
 
           <div class="space-y-2.5">
-            <!-- YouTube 1 -->
             <a href="https://youtube.com/@ReelAndReadChannel" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-charcoal-800 hover:bg-crimson-600/20 border border-white/10 hover:border-crimson-600 transition group">
               <div class="flex items-center gap-3">
                 <span class="w-8 h-8 rounded-lg bg-crimson-600 flex items-center justify-center text-white">
@@ -539,7 +501,6 @@
               <i data-lucide="external-link" class="w-4 h-4 text-cream-300"></i>
             </a>
 
-            <!-- YouTube 2 -->
             <a href="https://youtube.com/@booktalk-thebigtalk" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-charcoal-800 hover:bg-crimson-600/20 border border-white/10 hover:border-crimson-600 transition group">
               <div class="flex items-center gap-3">
                 <span class="w-8 h-8 rounded-lg bg-crimson-600 flex items-center justify-center text-white">
@@ -553,7 +514,6 @@
               <i data-lucide="external-link" class="w-4 h-4 text-cream-300"></i>
             </a>
 
-            <!-- Facebook -->
             <a href="https://www.facebook.com/search/top?q=%E0%B4%AE%E0%B4%BE%E0%B4%A7%E0%B5%8D%E0%B4%AF%E0%B4%AE%20%E0%B4%AA%E0%B4%A0%E0%B4%A8%20%E0%B4%95%E0%B5%87%E0%B4%A8%E0%B5%8D%E0%B4%A6%E0%B5%8D%E0%B4%B0%E0%B4%82" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-charcoal-800 hover:bg-blue-600/20 border border-white/10 hover:border-blue-500 transition group">
               <div class="flex items-center gap-3">
                 <span class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white">
@@ -577,12 +537,9 @@
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 1: FULL ARTICLE READER MODAL                                    -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 1: FULL ARTICLE READER MODAL -->
   <div id="article-reader-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/80 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
     <div class="max-w-4xl mx-auto bg-cream-50 rounded-2xl shadow-2xl border border-cream-300 overflow-hidden my-4 modal-fade">
-      <!-- Reader Sticky Top Bar -->
       <div class="sticky top-0 z-10 bg-cream-50/95 backdrop-blur-xs border-b border-cream-300 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2">
           <span id="reader-category-badge" class="bg-crimson-600 text-white text-xs font-bold px-3 py-1 rounded-full">
@@ -592,7 +549,6 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <!-- Malayalam Font Size Controls -->
           <div class="flex items-center bg-cream-200 rounded-lg p-1 border border-cream-300" title="ഫോണ്ട് വലുപ്പം ക്രമീകരിക്കുക">
             <button onclick="adjustReaderFontSize(-2)" class="px-2.5 py-1 text-xs font-bold hover:bg-white rounded-md transition cursor-pointer">A-</button>
             <span class="text-xs px-1.5 text-charcoal-800/70">അക്ഷരം</span>
@@ -609,7 +565,6 @@
         </div>
       </div>
 
-      <!-- Article Content Body -->
       <article class="px-5 sm:px-10 py-8 space-y-6">
         <header class="space-y-4">
           <h1 id="reader-title" class="ml-heading text-2xl sm:text-4xl font-bold text-charcoal-900">
@@ -632,17 +587,12 @@
           </div>
         </header>
 
-        <!-- Cover Image -->
         <div id="reader-image-wrapper" class="rounded-2xl overflow-hidden border border-cream-300 bg-cream-200">
           <img id="reader-image" src="" alt="Article Cover" class="w-full max-h-[440px] object-cover" onerror="this.src='https://placehold.co/900x450/141414/FAF7F2?text=BookTalk+Kerala'" />
         </div>
 
-        <!-- Full Malayalam / English Body Text -->
-        <div id="reader-body-text" class="ml-body text-charcoal-900 space-y-5 whitespace-pre-line" style="font-size: 19px;">
-          <!-- Paragraphs rendered here -->
-        </div>
+        <div id="reader-body-text" class="ml-body text-charcoal-900 space-y-5 whitespace-pre-line" style="font-size: 19px;"></div>
 
-        <!-- PDF Attachment Section (If Article has attached PDF) -->
         <div id="reader-pdf-attachment-box" class="hidden mt-8 p-5 rounded-2xl bg-cream-200 border-2 border-charcoal-900 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3">
@@ -659,7 +609,6 @@
               PDF ഡൗൺലോഡ് ചെയ്യുക
             </a>
           </div>
-          <!-- Embedded PDF Preview -->
           <div id="reader-pdf-embed-container" class="w-full h-96 rounded-xl overflow-hidden border border-cream-300 bg-white">
             <iframe id="reader-pdf-iframe" class="w-full h-full" title="PDF Attachment Preview"></iframe>
           </div>
@@ -668,9 +617,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: EDITOR PASSWORD LOGIN MODAL                                  -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 2: EDITOR PASSWORD LOGIN MODAL -->
   <div id="editor-login-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/80 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-cream-50 max-w-md w-full rounded-2xl border border-cream-300 shadow-2xl p-6 sm:p-8 space-y-5 modal-fade">
       <div class="flex items-center justify-between">
@@ -717,12 +664,9 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: EDITOR PUBLISHING STUDIO (Articles, PDFs, Posters, Videos)   -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 3: EDITOR PUBLISHING STUDIO -->
   <div id="editor-studio-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/85 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
     <div class="max-w-3xl mx-auto bg-cream-50 rounded-2xl border border-cream-300 shadow-2xl overflow-hidden my-4 modal-fade">
-      <!-- Studio Header -->
       <div class="bg-charcoal-900 text-cream-100 px-6 py-4 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <span class="w-9 h-9 rounded-lg bg-crimson-600 flex items-center justify-center text-white">
@@ -730,7 +674,7 @@
           </span>
           <div>
             <h3 class="ml-heading text-lg font-bold text-white">എഡിറ്റർ പബ്ലിഷിംഗ് സ്റ്റുഡിയോ</h3>
-            <p class="text-xs text-cream-300">ബുക്ക് ടോക്ക് കേരള — ഉള്ളടക്കം പ്രസിദ്ധീകരിക്കുക</p>
+            <p class="text-xs text-cream-300">ബുക്ക് ടോക്ക് കേരള — Firestore-ൽ നേരിട്ട് പ്രസിദ്ധീകരിക്കുക</p>
           </div>
         </div>
         <button onclick="closeModal('editor-studio-modal')" class="p-2 rounded-lg bg-white/10 hover:bg-crimson-600 text-white transition cursor-pointer">
@@ -738,7 +682,6 @@
         </button>
       </div>
 
-      <!-- Studio Tabs -->
       <div class="bg-cream-200 px-4 sm:px-6 pt-3 flex flex-wrap gap-2 border-b border-cream-300">
         <button id="tab-btn-article" onclick="switchStudioTab('article')" class="studio-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-cream-50 text-crimson-600 border-t-2 border-crimson-600 cursor-pointer">
           1. രചനകൾ / ലേഖനം (Copy-Paste + PDF)
@@ -747,14 +690,14 @@
           2. വാർത്ത & PDF പോസ്റ്റർ Upload
         </button>
         <button id="tab-btn-video" onclick="switchStudioTab('video')" class="studio-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-charcoal-800 hover:bg-cream-100 cursor-pointer">
-          3. വീഡിയോ ഗാലറി (Mobile / YouTube)
+          3. വീഡിയോ ഗാലറി (YouTube)
         </button>
         <button id="tab-btn-manage" onclick="switchStudioTab('manage')" class="studio-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-charcoal-800 hover:bg-cream-100 cursor-pointer">
           4. നിയന്ത്രിക്കുക (Manage)
         </button>
       </div>
 
-      <!-- TAB 1: PUBLISH ARTICLE (Copy/Paste + Optional PDF Attachment) -->
+      <!-- TAB 1: PUBLISH ARTICLE -->
       <form id="studio-form-article" onsubmit="publishArticleSubmit(event)" class="p-6 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -792,18 +735,16 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-          <!-- Cover Image Upload or URL -->
           <div class="bg-cream-100 p-3.5 rounded-xl border border-cream-300 space-y-2">
-            <label class="block text-xs font-bold text-charcoal-900">കവർ ചിത്രം (Cover Image)</label>
+            <label class="block text-xs font-bold text-charcoal-900">കവർ ചിത്രം (Cover Image • max 500KB)</label>
             <input type="file" id="art-image-file" accept="image/*" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-charcoal-900 file:text-white hover:file:bg-crimson-600 cursor-pointer" />
             <input type="url" id="art-image-url" placeholder="അല്ലെങ്കിൽ Image URL നൽകുക..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-cream-300 text-xs" />
           </div>
 
-          <!-- Optional PDF Attachment -->
           <div class="bg-cream-100 p-3.5 rounded-xl border border-cream-300 space-y-2">
-            <label class="block text-xs font-bold text-charcoal-900">PDF Attachment (നിർബന്ധമില്ല)</label>
+            <label class="block text-xs font-bold text-charcoal-900">PDF Attachment (max 600KB)</label>
             <input type="file" id="art-pdf-file" accept="application/pdf" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-crimson-600 file:text-white hover:file:bg-crimson-700 cursor-pointer" />
-            <p class="text-[11px] text-charcoal-800/70">രചനയോടൊപ്പം PDF ഫയൽ കൂടി വായനക്കാർക്കായി ചേർക്കാം.</p>
+            <p class="text-[11px] text-charcoal-800/70">എല്ലാ ഡിവൈസിലും ലഭിക്കാൻ 600KB-ൽ താഴെയുള്ള PDF ഉപയോഗിക്കുക.</p>
           </div>
         </div>
 
@@ -812,8 +753,8 @@
             <input type="checkbox" id="art-featured" class="w-4 h-4 accent-crimson-600 rounded" />
             <span>പ്രധാന 'Featured Story' ബാനറായി നൽകുക</span>
           </label>
-          <button type="submit" class="bg-crimson-600 hover:bg-crimson-700 text-white font-bold px-6 py-2.5 rounded-xl transition shadow-md text-sm cursor-pointer">
-            പ്രസിദ്ധീകരിക്കുക (Publish)
+          <button type="submit" id="publish-article-btn" class="bg-crimson-600 hover:bg-crimson-700 text-white font-bold px-6 py-2.5 rounded-xl transition shadow-md text-sm cursor-pointer">
+            പ്രസിദ്ധീകരിക്കുക (Publish to All Devices)
           </button>
         </div>
       </form>
@@ -832,13 +773,13 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 space-y-2">
-            <label class="block text-xs font-bold text-crimson-600">PDF പോസ്റ്റർ Upload ചെയ്യുക *</label>
+            <label class="block text-xs font-bold text-crimson-600">PDF പോസ്റ്റർ Upload ചെയ്യുക (max 600KB)</label>
             <input type="file" id="poster-pdf-file" accept="application/pdf" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-crimson-600 file:text-white cursor-pointer" />
-            <p class="text-[11px] text-charcoal-800/70">PDF ഫയൽ നേരിട്ട് Upload ചെയ്യുക.</p>
+            <p class="text-[11px] text-charcoal-800/70">Firestore-ൽ സേവ് ആകുന്ന PDF ഫയൽ.</p>
           </div>
 
           <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 space-y-2">
-            <label class="block text-xs font-bold text-charcoal-900">പോസ്റ്റർ തമ്പ്നെയിൽ ചിത്രം (Optional)</label>
+            <label class="block text-xs font-bold text-charcoal-900">പോസ്റ്റർ തമ്പ്നെയിൽ ചിത്രം (max 500KB)</label>
             <input type="file" id="poster-thumb-file" accept="image/*" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-charcoal-900 file:text-white cursor-pointer" />
             <p class="text-[11px] text-charcoal-800/70">കാർഡിൽ കാണിക്കാനുള്ള ചിത്രം.</p>
           </div>
@@ -851,25 +792,17 @@
         </div>
       </form>
 
-      <!-- TAB 3: VIDEO GALLERY UPLOAD (YouTube or Mobile Camera File) -->
+      <!-- TAB 3: VIDEO GALLERY UPLOAD (YouTube URL) -->
       <form id="studio-form-video" onsubmit="publishVideoSubmit(event)" class="hidden p-6 space-y-4">
         <div>
           <label class="block text-xs font-bold text-charcoal-900 mb-1">വീഡിയോ തലക്കെട്ട് (Video Title) *</label>
           <input type="text" id="vid-title" required placeholder="ഉദാ: പുതിയ പുസ്തകങ്ങളെക്കുറിച്ചുള്ള സംവാദം" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-sm font-semibold focus:border-crimson-600 focus:outline-none" />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 space-y-2">
-            <label class="block text-xs font-bold text-crimson-600">Option A: YouTube വീഡിയോ ലിങ്ക്</label>
-            <input type="url" id="vid-youtube-url" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2 rounded-lg bg-white border border-cream-300 text-xs" />
-            <p class="text-[11px] text-charcoal-800/70">YouTube വീഡിയോ അല്ലെങ്കിൽ Shorts ലിങ്ക് പേസ്റ്റ് ചെയ്യുക.</p>
-          </div>
-
-          <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 space-y-2">
-            <label class="block text-xs font-bold text-charcoal-900">Option B: Mobile Camera വീഡിയോ Upload</label>
-            <input type="file" id="vid-mobile-file" accept="video/*" capture="environment" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-charcoal-900 file:text-white cursor-pointer" />
-            <p class="text-[11px] text-charcoal-800/70">ഫോണിലെ വീഡിയോ ഫയലോ ക്യാമറ വീഡിയോയോ തിരഞ്ഞെടുക്കുക.</p>
-          </div>
+        <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 space-y-2">
+          <label class="block text-xs font-bold text-crimson-600">YouTube വീഡിയോ / Shorts ലിങ്ക് *</label>
+          <input type="url" id="vid-youtube-url" required placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2 rounded-lg bg-white border border-cream-300 text-xs" />
+          <p class="text-[11px] text-charcoal-800/70">എല്ലാ ഡിവൈസുകളിലും പ്ലേ ആകാൻ YouTube ലിങ്ക് നൽകുക.</p>
         </div>
 
         <div>
@@ -889,7 +822,7 @@
         <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
             <h4 class="font-bold text-sm text-charcoal-900">എഡിറ്റർ പാസ്‌വേഡ് മാറ്റുക</h4>
-            <p class="text-xs text-charcoal-800/70">നിലവിലെ പാസ്‌വേഡ് പുതുക്കാൻ പുതിയത് നൽകുക.</p>
+            <p class="text-xs text-charcoal-800/70">Firestore-ൽ പുതിയ എഡിറ്റർ പാസ്‌വേഡ് അപ്ഡേറ്റ് ചെയ്യാം.</p>
           </div>
           <div class="flex items-center gap-2 w-full sm:w-auto">
             <input type="text" id="new-editor-password" placeholder="പുതിയ പാസ്‌വേഡ്" class="px-3 py-1.5 rounded-lg bg-white border border-cream-300 text-xs" />
@@ -901,22 +834,16 @@
 
         <div class="space-y-4">
           <h4 class="font-bold text-sm text-charcoal-900">പ്രസിദ്ധീകരിച്ച രചനകൾ (Delete Writings)</h4>
-          <div id="manage-posts-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-            <!-- Rendered dynamically -->
-          </div>
+          <div id="manage-posts-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
 
           <h4 class="font-bold text-sm text-charcoal-900 pt-2">വാർത്തകൾ / PDF പോസ്റ്ററുകൾ & വീഡിയോകൾ നിയന്ത്രിക്കുക</h4>
-          <div id="manage-media-list" class="space-y-2 max-h-48 overflow-y-auto pr-1">
-            <!-- Rendered dynamically -->
-          </div>
+          <div id="manage-media-list" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 4: PDF POSTER VIEWER MODAL                                      -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 4: PDF POSTER VIEWER MODAL -->
   <div id="poster-viewer-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/85 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
     <div class="max-w-4xl mx-auto bg-cream-50 rounded-2xl border border-cream-300 shadow-2xl overflow-hidden my-4 modal-fade">
       <div class="bg-charcoal-900 text-white px-6 py-4 flex items-center justify-between">
@@ -933,9 +860,7 @@
       </div>
       <div class="p-6 space-y-4">
         <p id="poster-modal-desc" class="ml-excerpt text-sm text-charcoal-800"></p>
-        <div id="poster-modal-frame-box" class="w-full h-[520px] rounded-xl overflow-hidden border border-cream-300 bg-cream-200 flex items-center justify-center">
-          <!-- Iframe or Poster Graphic -->
-        </div>
+        <div id="poster-modal-frame-box" class="w-full h-[520px] rounded-xl overflow-hidden border border-cream-300 bg-cream-200 flex items-center justify-center"></div>
       </div>
     </div>
   </div>
@@ -946,18 +871,14 @@
     <span id="toast-message">സന്ദേശം</span>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT APPLICATION & FIREBASE CLOUD PERSISTENCE                   -->
-  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION & FIRESTORE CLOUD SYNC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, onSnapshot, collection, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Editorial Categories requested by user
     const CATEGORIES = ['എല്ലാം', 'കഥ', 'കവിത', 'സിനിമ', 'നിരൂപണം', 'വിദ്യാഭ്യാസം'];
 
-    // Rich Authentic Malayalam Sample Editorial Content
     const DEFAULT_ARTICLES = [
       {
         id: 'art-1',
@@ -1081,7 +1002,6 @@
       }
     ];
 
-    // Application State
     let state = {
       articles: [...DEFAULT_ARTICLES],
       posters: [...DEFAULT_POSTERS],
@@ -1095,7 +1015,7 @@
       currentArticle: null,
       db: null,
       user: null,
-      appId: 'booktalk-kerala-mag'
+      cloudReady: false
     };
 
     const FIREBASE_CONFIG = {
@@ -1108,47 +1028,38 @@
     };
 
     const STORAGE_KEYS = {
-      articles: 'btk_published_articles_v1',
-      posters: 'btk_published_posters_v1',
-      videos: 'btk_published_videos_v1',
       visitors: 'btk_visitor_count_v1',
       password: 'btk_editor_password_v1'
     };
 
-    function saveLocalCollection(key, items) {
-      try {
-        localStorage.setItem(key, JSON.stringify(items));
-      } catch (err) {
-        console.warn('Could not write to localStorage:', err);
-      }
+    function setCloudStatus(connected, labelText) {
+      const badge = document.getElementById('cloud-status-badge');
+      const textEl = document.getElementById('cloud-status-text');
+      if (!badge || !textEl) return;
+      badge.classList.remove('hidden');
+      textEl.textContent = labelText || (connected ? 'Firestore Live' : 'Offline Mode');
+      textEl.className = connected ? 'text-emerald-400' : 'text-amber-300';
     }
 
-    function loadLocalCollection(key) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : [];
-      } catch (err) {
-        return [];
-      }
+    function buildArticlesList(cloudArticles) {
+      const sortedCloud = [...cloudArticles].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const markedCloud = sortedCloud.map(item => ({ ...item, isCloud: true, isCustom: true }));
+      const markedDefaults = DEFAULT_ARTICLES.map(item => ({ ...item, isCloud: false, isCustom: false }));
+      return [...markedCloud, ...markedDefaults];
     }
 
-    function mergeWithDefaults(customItems, defaultItems) {
-      const map = new Map();
-      customItems.forEach(item => {
-        if (item && item.id) {
-          map.set(item.id, { ...item, isCustom: true });
-        }
-      });
-      defaultItems.forEach(item => {
-        if (!map.has(item.id)) {
-          map.set(item.id, { ...item, isCustom: false });
-        }
-      });
-      const customList = Array.from(map.values())
-        .filter(i => i.isCustom)
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      const defaultList = Array.from(map.values()).filter(i => !i.isCustom);
-      return [...customList, ...defaultList];
+    function buildPostersList(cloudPosters) {
+      const sortedCloud = [...cloudPosters].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const markedCloud = sortedCloud.map(item => ({ ...item, isCloud: true, isCustom: true }));
+      const markedDefaults = DEFAULT_POSTERS.map(item => ({ ...item, isCloud: false, isCustom: false }));
+      return [...markedCloud, ...markedDefaults];
+    }
+
+    function buildVideosList(cloudVideos) {
+      const sortedCloud = [...cloudVideos].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const markedCloud = sortedCloud.map(item => ({ ...item, isCloud: true, isCustom: true }));
+      const markedDefaults = DEFAULT_VIDEOS.map(item => ({ ...item, isCloud: false, isCustom: false }));
+      return [...markedCloud, ...markedDefaults];
     }
 
     function updateVisitorDisplay(count) {
@@ -1160,23 +1071,14 @@
       }
     }
 
-    // Initialize Firebase Persistence + Reliable Local Fallback
+    // Initialize Firebase Firestore as Shared Multi-Device Database
     async function initFirebase() {
       const savedPass = localStorage.getItem(STORAGE_KEYS.password);
       if (savedPass) state.editorPassword = savedPass;
 
-      const localArticles = loadLocalCollection(STORAGE_KEYS.articles);
-      const localPosters = loadLocalCollection(STORAGE_KEYS.posters);
-      const localVideos = loadLocalCollection(STORAGE_KEYS.videos);
-      state.articles = mergeWithDefaults(localArticles, DEFAULT_ARTICLES);
-      state.posters = mergeWithDefaults(localPosters, DEFAULT_POSTERS);
-      state.videos = mergeWithDefaults(localVideos, DEFAULT_VIDEOS);
-
-      // Increment visitor counter starting at 1429 on visit
       const storedVisitors = parseInt(localStorage.getItem(STORAGE_KEYS.visitors) || '1429', 10);
-      const nextLocalVisitors = (Number.isFinite(storedVisitors) && storedVisitors >= 1429 ? storedVisitors : 1429) + 1;
-      localStorage.setItem(STORAGE_KEYS.visitors, String(nextLocalVisitors));
-      updateVisitorDisplay(nextLocalVisitors);
+      const initialVisitors = Number.isFinite(storedVisitors) && storedVisitors >= 1429 ? storedVisitors : 1429;
+      updateVisitorDisplay(initialVisitors);
       renderAll();
 
       try {
@@ -1192,109 +1094,93 @@
           const cred = await signInWithCustomToken(auth, __initial_auth_token);
           state.user = cred.user;
         } else {
-          const cred = await signInAnonymously(auth);
-          state.user = cred.user;
+          try {
+            const cred = await signInAnonymously(auth);
+            state.user = cred.user;
+          } catch (authErr) {
+            // Firestore may allow direct read/write without anonymous auth depending on rules
+            console.warn('Anonymous auth note:', authErr.message);
+          }
         }
 
-        if (!state.user) return;
+        state.cloudReady = true;
+        setCloudStatus(true, 'Firestore Live');
 
-        // 1. Visitor Counter & Settings Sync starting at 1429 (Dedicated BookTalk Kerala docs)
+        // 1. Visitor Counter & Shared Settings Sync
         const metaRef = doc(db, 'btk_magazine_meta', 'stats');
-        const metaSnap = await getDoc(metaRef);
-        if (!metaSnap.exists()) {
-          await setDoc(metaRef, { visitors: nextLocalVisitors, editorPassword: state.editorPassword });
-        } else {
-          await setDoc(metaRef, { visitors: increment(1) }, { merge: true });
+        try {
+          const metaSnap = await getDoc(metaRef);
+          if (!metaSnap.exists()) {
+            await setDoc(metaRef, { visitors: initialVisitors + 1, editorPassword: state.editorPassword });
+          } else {
+            await setDoc(metaRef, { visitors: increment(1) }, { merge: true });
+          }
+        } catch (metaErr) {
+          console.warn('Visitor counter update note:', metaErr.message);
         }
 
         onSnapshot(metaRef, (snap) => {
           if (snap.exists()) {
             const data = snap.data();
             if (typeof data.visitors === 'number') {
-              const syncedCount = Math.max(data.visitors, nextLocalVisitors);
-              localStorage.setItem(STORAGE_KEYS.visitors, String(syncedCount));
-              updateVisitorDisplay(syncedCount);
+              localStorage.setItem(STORAGE_KEYS.visitors, String(data.visitors));
+              updateVisitorDisplay(data.visitors);
             }
             if (data.editorPassword) {
               state.editorPassword = data.editorPassword;
               localStorage.setItem(STORAGE_KEYS.password, data.editorPassword);
             }
           }
-        }, (err) => console.error('Meta listener error:', err));
+        }, (err) => {
+          console.error('Meta listener error:', err);
+          setCloudStatus(false, 'Check Firestore Rules');
+        });
 
-        // 2. Sync Published Articles from Firestore & merge with local/defaults
+        // 2. Real-time Multi-Device Articles Sync from Firestore
         const articlesCol = collection(db, 'btk_articles');
         onSnapshot(articlesCol, (snapshot) => {
           const cloudArticles = [];
           snapshot.forEach((docSnap) => {
-            cloudArticles.push({ id: docSnap.id, ...docSnap.data(), isCloud: true, isCustom: true });
+            cloudArticles.push({ id: docSnap.id, ...docSnap.data() });
           });
-          const currentLocal = loadLocalCollection(STORAGE_KEYS.articles);
-          const mergedCustom = [...cloudArticles];
-          currentLocal.forEach(locItem => {
-            if (!mergedCustom.some(c => c.id === locItem.id || (locItem.cloudId && c.id === locItem.cloudId))) {
-              mergedCustom.push({ ...locItem, isCustom: true });
-            }
-          });
-          saveLocalCollection(STORAGE_KEYS.articles, mergedCustom);
-          state.articles = mergeWithDefaults(mergedCustom, DEFAULT_ARTICLES);
+          state.articles = buildArticlesList(cloudArticles);
           renderAll();
-        }, (err) => console.error('Articles sync error:', err));
+        }, (err) => {
+          console.error('Articles Firestore sync error:', err);
+          setCloudStatus(false, 'Firestore Sync Error');
+          showToast('Firestore വായിക്കാൻ കഴിഞ്ഞില്ല. Firebase Rules പരിശോധിക്കുക.');
+        });
 
-        // 3. Sync News & PDF Posters
+        // 3. Real-time Multi-Device Posters Sync from Firestore
         const postersCol = collection(db, 'btk_posters');
         onSnapshot(postersCol, (snapshot) => {
           const cloudPosters = [];
           snapshot.forEach((docSnap) => {
-            cloudPosters.push({ id: docSnap.id, ...docSnap.data(), isCloud: true, isCustom: true });
+            cloudPosters.push({ id: docSnap.id, ...docSnap.data() });
           });
-          const currentLocal = loadLocalCollection(STORAGE_KEYS.posters);
-          const mergedCustom = [...cloudPosters];
-          currentLocal.forEach(locItem => {
-            if (!mergedCustom.some(c => c.id === locItem.id || (locItem.cloudId && c.id === locItem.cloudId))) {
-              mergedCustom.push({ ...locItem, isCustom: true });
-            }
-          });
-          saveLocalCollection(STORAGE_KEYS.posters, mergedCustom);
-          state.posters = mergeWithDefaults(mergedCustom, DEFAULT_POSTERS);
+          state.posters = buildPostersList(cloudPosters);
           renderPosters();
           renderManageList();
-        }, (err) => console.error('Posters sync error:', err));
+        }, (err) => console.error('Posters Firestore sync error:', err));
 
-        // 4. Sync Video Gallery
+        // 4. Real-time Multi-Device Videos Sync from Firestore
         const videosCol = collection(db, 'btk_videos');
         onSnapshot(videosCol, (snapshot) => {
           const cloudVideos = [];
           snapshot.forEach((docSnap) => {
-            cloudVideos.push({ id: docSnap.id, ...docSnap.data(), isCloud: true, isCustom: true });
+            cloudVideos.push({ id: docSnap.id, ...docSnap.data() });
           });
-          const currentLocal = loadLocalCollection(STORAGE_KEYS.videos);
-          const mergedCustom = [...cloudVideos];
-          currentLocal.forEach(locItem => {
-            if (!mergedCustom.some(c => c.id === locItem.id || (locItem.cloudId && c.id === locItem.cloudId))) {
-              mergedCustom.push({ ...locItem, isCustom: true });
-            }
-          });
-          saveLocalCollection(STORAGE_KEYS.videos, mergedCustom);
-          state.videos = mergeWithDefaults(mergedCustom, DEFAULT_VIDEOS);
+          state.videos = buildVideosList(cloudVideos);
           renderVideos();
           renderManageList();
-        }, (err) => console.error('Videos sync error:', err));
+        }, (err) => console.error('Videos Firestore sync error:', err));
 
       } catch (e) {
-        console.warn('Running in local persistent editorial mode:', e);
+        console.error('Firebase initialization failed:', e);
+        setCloudStatus(false, 'Offline Mode');
       }
     }
 
-    function setupLocalFallback() {
-      const storedVisitors = parseInt(localStorage.getItem(STORAGE_KEYS.visitors) || '1429', 10);
-      const nextCount = (Number.isFinite(storedVisitors) && storedVisitors >= 1429 ? storedVisitors : 1429) + 1;
-      localStorage.setItem(STORAGE_KEYS.visitors, String(nextCount));
-      updateVisitorDisplay(nextCount);
-      renderAll();
-    }
-
-    // Render Category Filter Pills
     function renderCategoryBar() {
       const container = document.getElementById('category-filter-bar');
       container.innerHTML = CATEGORIES.map(cat => {
@@ -1314,7 +1200,6 @@
       }).join('');
     }
 
-    // Render Featured Story Banner
     function renderFeaturedStory() {
       const container = document.getElementById('featured-story-container');
       const featured = state.articles.find(a => a.featured) || state.articles[0];
@@ -1377,7 +1262,6 @@
       `;
     }
 
-    // Render 3-Column Articles Grid
     function renderArticlesGrid() {
       const grid = document.getElementById('articles-grid');
       const heading = document.getElementById('active-category-heading');
@@ -1416,7 +1300,6 @@
 
       grid.innerHTML = filtered.map(art => `
         <article class="bg-cream-50 rounded-2xl border border-cream-300 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col group">
-          <!-- Card Image -->
           <div onclick="openArticleReader('${art.id}')" class="relative h-52 overflow-hidden bg-charcoal-900 cursor-pointer">
             <img
               src="${art.image}"
@@ -1434,7 +1317,6 @@
             ` : ''}
           </div>
 
-          <!-- Card Content -->
           <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between text-xs text-charcoal-800/70">
@@ -1463,7 +1345,7 @@
                 <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
               </button>
 
-              ${state.isEditorLoggedIn ? `
+              ${state.isEditorLoggedIn && art.isCloud ? `
                 <button onclick="deleteWriting('${art.id}')" class="inline-flex items-center gap-1 text-xs font-semibold text-crimson-600 hover:bg-crimson-600 hover:text-white px-2.5 py-1 rounded-lg transition cursor-pointer" title="Delete Writing">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                   <span>Delete</span>
@@ -1475,7 +1357,6 @@
       `).join('');
     }
 
-    // Render News & PDF Posters Section
     function renderPosters() {
       const grid = document.getElementById('posters-grid');
       grid.innerHTML = state.posters.map(poster => `
@@ -1521,19 +1402,11 @@
       lucide.createIcons();
     }
 
-    // Render Video Gallery Section
     function renderVideos() {
       const grid = document.getElementById('videos-grid');
       grid.innerHTML = state.videos.map(vid => {
         let mediaHtml = '';
-        if (vid.type === 'local-video' && vid.videoSrc) {
-          mediaHtml = `
-            <video controls class="w-full h-52 object-cover bg-black">
-              <source src="${vid.videoSrc}" type="video/mp4" />
-              നിങ്ങളുടെ ബ്രൗസർ വീഡിയോ പിന്തുണയ്ക്കുന്നില്ല.
-            </video>
-          `;
-        } else if (vid.embedId) {
+        if (vid.embedId) {
           mediaHtml = `
             <iframe
               class="w-full h-52"
@@ -1571,7 +1444,7 @@
               <div class="p-5 space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="text-[11px] font-bold uppercase tracking-wider text-crimson-600">
-                    ${vid.type === 'local-video' ? 'Mobile Camera Video' : 'BookTalk Video'}
+                    BookTalk Video
                   </span>
                   ${state.isEditorLoggedIn && vid.isCloud ? `
                     <button onclick="deleteCloudItem('videos', '${vid.id}')" class="text-xs text-charcoal-800/60 hover:text-crimson-600 cursor-pointer">
@@ -1599,9 +1472,6 @@
       lucide.createIcons();
     }
 
-    // =========================================================================
-    // INTERACTIONS & GLOBAL HANDLERS
-    // =========================================================================
     window.filterByCategory = (cat) => {
       state.activeCategory = cat;
       renderCategoryBar();
@@ -1624,7 +1494,6 @@
       lucide.createIcons();
     };
 
-    // Full Article Reader Modal
     window.openArticleReader = (id) => {
       const art = state.articles.find(a => a.id === id);
       if (!art) return;
@@ -1640,7 +1509,6 @@
       bodyEl.textContent = art.content;
       bodyEl.style.fontSize = `${state.readerFontSize}px`;
 
-      // Handle Attached PDF
       const pdfBox = document.getElementById('reader-pdf-attachment-box');
       if (art.pdfData) {
         pdfBox.classList.remove('hidden');
@@ -1668,7 +1536,6 @@
       copyText(text, 'ലേഖനത്തിന്റെ വിവരങ്ങൾ കോപ്പി ചെയ്തു!');
     };
 
-    // Poster Viewer Modal
     window.openPosterModal = (id) => {
       const poster = state.posters.find(p => p.id === id);
       if (!poster) return;
@@ -1702,9 +1569,6 @@
       document.getElementById(modalId).classList.add('hidden');
     };
 
-    // =========================================================================
-    // EDITOR AUTHENTICATION & STUDIO CONTROLS
-    // =========================================================================
     window.handleEditorButtonClick = () => {
       if (state.isEditorLoggedIn) {
         openStudioModal('article');
@@ -1732,7 +1596,7 @@
         closeModal('editor-login-modal');
         updateEditorUIState();
         openStudioModal('article');
-        showToast('എഡിറ്റർ ലോഗിൻ വിജയിച്ചു! ഇപ്പോൾ രചനകൾ പ്രസിദ്ധീകരിക്കാം.');
+        showToast('എഡിറ്റർ ലോഗിൻ വിജയിച്ചു! ഇപ്പോൾ എല്ലാ ഡിവൈസുകളിലേക്കും പ്രസിദ്ധീകരിക്കാം.');
       } else {
         document.getElementById('editor-login-error').classList.remove('hidden');
       }
@@ -1780,12 +1644,13 @@
       activeBtn.classList.remove('text-charcoal-800');
     };
 
-    // File Reader Helper (Converts uploaded image/PDF to Data URL)
-    function readFileAsDataURL(file) {
+    // File size guard for Firestore 1MB document limit
+    function readFileAsDataURL(file, maxBytes) {
       return new Promise((resolve, reject) => {
         if (!file) return resolve('');
-        if (file.size > 900 * 1024) {
-          showToast('ഫയൽ വലുപ്പം 900KB-ൽ താഴെയായിരിക്കുന്നതാണ് ഉചിതം.');
+        if (file.size > maxBytes) {
+          reject(new Error(`ഫയൽ വലുപ്പം ${Math.round(maxBytes / 1024)}KB-ൽ കൂടുതലാണ്. ചെറിയ ഫയൽ തിരഞ്ഞെടുക്കുക.`));
+          return;
         }
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result);
@@ -1794,9 +1659,14 @@
       });
     }
 
-    // 1. Publish Article (Copy/Paste + Optional PDF Attachment)
+    // 1. Publish Article directly to Firestore so every device sees it
     window.publishArticleSubmit = async (e) => {
       e.preventDefault();
+      if (!state.db) {
+        showToast('Firestore കണക്ട് ആയിട്ടില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.');
+        return;
+      }
+
       const category = document.getElementById('art-category').value;
       const author = document.getElementById('art-author').value.trim();
       const title = document.getElementById('art-title').value.trim();
@@ -1808,169 +1678,115 @@
       const imgUrl = document.getElementById('art-image-url').value.trim();
       const pdfFile = document.getElementById('art-pdf-file').files[0];
 
-      let finalImage = imgUrl || 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=80';
-      if (imgFile) {
-        finalImage = await readFileAsDataURL(imgFile);
-      }
-
-      let pdfData = '';
-      let pdfName = '';
-      if (pdfFile) {
-        pdfData = await readFileAsDataURL(pdfFile);
-        pdfName = pdfFile.name;
-      }
-
-      const generatedId = 'art-' + Date.now();
-      const newArticle = {
-        id: generatedId,
-        category,
-        author,
-        title,
-        excerpt,
-        content,
-        featured,
-        image: finalImage,
-        pdfData,
-        pdfName,
-        date: new Date().toLocaleDateString('ml-IN', { year: 'numeric', month: 'long', day: 'numeric' }),
-        createdAt: Date.now(),
-        isCustom: true
-      };
-
-      if (featured) {
-        state.articles.forEach(a => a.featured = false);
-      }
-
-      // Always save to localStorage so refresh immediately shows uploaded writings
-      const existingLocal = loadLocalCollection(STORAGE_KEYS.articles).filter(a => a.id !== generatedId);
-      if (featured) {
-        existingLocal.forEach(a => a.featured = false);
-      }
-      const updatedLocal = [newArticle, ...existingLocal];
-      saveLocalCollection(STORAGE_KEYS.articles, updatedLocal);
-      state.articles = mergeWithDefaults(updatedLocal, DEFAULT_ARTICLES);
-      renderAll();
-
-      if (state.db && state.user) {
-        try {
-          const docRef = await addDoc(collection(state.db, 'btk_articles'), newArticle);
-          const syncedLocal = loadLocalCollection(STORAGE_KEYS.articles).map(item =>
-            item.id === generatedId ? { ...item, cloudId: docRef.id, isCloud: true } : item
-          );
-          saveLocalCollection(STORAGE_KEYS.articles, syncedLocal);
-        } catch (err) {
-          console.warn('Firestore write fallback to localStorage:', err);
+      try {
+        let finalImage = imgUrl || 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=80';
+        if (imgFile) {
+          finalImage = await readFileAsDataURL(imgFile, 500 * 1024);
         }
-      }
 
-      e.target.reset();
-      closeModal('editor-studio-modal');
-      showToast('പുതിയ രചന വിജയകരമായി പ്രസിദ്ധീകരിച്ചു! (Refresh ചെയ്താലും നിലനിൽക്കും)');
+        let pdfData = '';
+        let pdfName = '';
+        if (pdfFile) {
+          pdfData = await readFileAsDataURL(pdfFile, 600 * 1024);
+          pdfName = pdfFile.name;
+        }
+
+        const newArticle = {
+          category,
+          author,
+          title,
+          excerpt,
+          content,
+          featured,
+          image: finalImage,
+          pdfData,
+          pdfName,
+          date: new Date().toLocaleDateString('ml-IN', { year: 'numeric', month: 'long', day: 'numeric' }),
+          createdAt: Date.now()
+        };
+
+        await addDoc(collection(state.db, 'btk_articles'), newArticle);
+
+        e.target.reset();
+        closeModal('editor-studio-modal');
+        showToast('പുതിയ രചന Firestore-ൽ പ്രസിദ്ധീകരിച്ചു! ഇനി ഏത് ഡിവൈസിലും കാണാം.');
+      } catch (err) {
+        console.error('Publish article error:', err);
+        showToast(err.message || 'പ്രസിദ്ധീകരിക്കുന്നതിൽ പിഴവ് സംഭവിച്ചു.');
+      }
     };
 
-    // 2. Publish News & PDF Poster
+    // 2. Publish News & PDF Poster directly to Firestore
     window.publishPosterSubmit = async (e) => {
       e.preventDefault();
+      if (!state.db) {
+        showToast('Firestore കണക്ട് ആയിട്ടില്ല.');
+        return;
+      }
+
       const title = document.getElementById('poster-title').value.trim();
       const desc = document.getElementById('poster-desc').value.trim();
       const pdfFile = document.getElementById('poster-pdf-file').files[0];
       const thumbFile = document.getElementById('poster-thumb-file').files[0];
 
-      const pdfData = pdfFile ? await readFileAsDataURL(pdfFile) : '';
-      const thumbData = thumbFile
-        ? await readFileAsDataURL(thumbFile)
-        : 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80';
+      try {
+        const pdfData = pdfFile ? await readFileAsDataURL(pdfFile, 600 * 1024) : '';
+        const thumbData = thumbFile
+          ? await readFileAsDataURL(thumbFile, 500 * 1024)
+          : 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80';
 
-      const generatedId = 'poster-' + Date.now();
-      const newPoster = {
-        id: generatedId,
-        title,
-        desc,
-        pdfData,
-        pdfName: pdfFile ? pdfFile.name : 'News_Bulletin.pdf',
-        thumb: thumbData,
-        date: new Date().toLocaleDateString('ml-IN', { year: 'numeric', month: 'long', day: 'numeric' }),
-        createdAt: Date.now(),
-        isCustom: true
-      };
+        const newPoster = {
+          title,
+          desc,
+          pdfData,
+          pdfName: pdfFile ? pdfFile.name : 'News_Bulletin.pdf',
+          thumb: thumbData,
+          date: new Date().toLocaleDateString('ml-IN', { year: 'numeric', month: 'long', day: 'numeric' }),
+          createdAt: Date.now()
+        };
 
-      const updatedLocal = [newPoster, ...loadLocalCollection(STORAGE_KEYS.posters)];
-      saveLocalCollection(STORAGE_KEYS.posters, updatedLocal);
-      state.posters = mergeWithDefaults(updatedLocal, DEFAULT_POSTERS);
-      renderPosters();
-      renderManageList();
+        await addDoc(collection(state.db, 'btk_posters'), newPoster);
 
-      if (state.db && state.user) {
-        try {
-          const docRef = await addDoc(collection(state.db, 'btk_posters'), newPoster);
-          const syncedLocal = loadLocalCollection(STORAGE_KEYS.posters).map(item =>
-            item.id === generatedId ? { ...item, cloudId: docRef.id, isCloud: true } : item
-          );
-          saveLocalCollection(STORAGE_KEYS.posters, syncedLocal);
-        } catch (err) {
-          console.warn('Poster cloud save fallback:', err);
-        }
+        e.target.reset();
+        closeModal('editor-studio-modal');
+        showToast('വാർത്ത / PDF പോസ്റ്റർ Firestore-ൽ പ്രസിദ്ധീകരിച്ചു!');
+      } catch (err) {
+        console.error('Publish poster error:', err);
+        showToast(err.message || 'പോസ്റ്റർ അപ്‌ലോഡ് ചെയ്യുന്നതിൽ പിഴവ്.');
       }
-
-      e.target.reset();
-      closeModal('editor-studio-modal');
-      showToast('വാർത്ത / PDF പോസ്റ്റർ പ്രസിദ്ധീകരിച്ചു!');
     };
 
-    // 3. Publish Video (YouTube URL or Mobile Camera File)
+    // 3. Publish Video directly to Firestore
     window.publishVideoSubmit = async (e) => {
       e.preventDefault();
-      const title = document.getElementById('vid-title').value.trim();
-      const desc = document.getElementById('vid-desc').value.trim();
-      const ytUrl = document.getElementById('vid-youtube-url').value.trim();
-      const mobileFile = document.getElementById('vid-mobile-file').files[0];
-
-      if (!ytUrl && !mobileFile) {
-        showToast('ദയവായി YouTube ലിങ്ക് നൽകുകയോ Mobile വീഡിയോ തിരഞ്ഞെടുക്കുകയോ ചെയ്യുക.');
+      if (!state.db) {
+        showToast('Firestore കണക്ട് ആയിട്ടില്ല.');
         return;
       }
 
-      const generatedId = 'vid-' + Date.now();
-      let newVideo = {
-        id: generatedId,
+      const title = document.getElementById('vid-title').value.trim();
+      const desc = document.getElementById('vid-desc').value.trim();
+      const ytUrl = document.getElementById('vid-youtube-url').value.trim();
+
+      const embedId = extractYouTubeId(ytUrl);
+      const newVideo = {
         title,
         desc,
-        createdAt: Date.now(),
-        isCustom: true
+        type: 'youtube',
+        url: ytUrl,
+        embedId,
+        createdAt: Date.now()
       };
 
-      if (mobileFile) {
-        const videoDataUrl = await readFileAsDataURL(mobileFile);
-        newVideo.type = 'local-video';
-        newVideo.videoSrc = videoDataUrl;
-      } else {
-        const embedId = extractYouTubeId(ytUrl);
-        newVideo.type = 'youtube';
-        newVideo.url = ytUrl;
-        newVideo.embedId = embedId;
+      try {
+        await addDoc(collection(state.db, 'btk_videos'), newVideo);
+        e.target.reset();
+        closeModal('editor-studio-modal');
+        showToast('വീഡിയോ ഗാലറിയിൽ ചേർത്തു!');
+      } catch (err) {
+        console.error('Publish video error:', err);
+        showToast('വീഡിയോ ചേർക്കുന്നതിൽ പിഴവ്.');
       }
-
-      const updatedLocal = [newVideo, ...loadLocalCollection(STORAGE_KEYS.videos)];
-      saveLocalCollection(STORAGE_KEYS.videos, updatedLocal);
-      state.videos = mergeWithDefaults(updatedLocal, DEFAULT_VIDEOS);
-      renderVideos();
-      renderManageList();
-
-      if (state.db && state.user && newVideo.type !== 'local-video') {
-        try {
-          const docRef = await addDoc(collection(state.db, 'btk_videos'), newVideo);
-          const syncedLocal = loadLocalCollection(STORAGE_KEYS.videos).map(item =>
-            item.id === generatedId ? { ...item, cloudId: docRef.id, isCloud: true } : item
-          );
-          saveLocalCollection(STORAGE_KEYS.videos, syncedLocal);
-        } catch (err) {
-          console.warn('Video cloud save fallback:', err);
-        }
-      }
-
-      e.target.reset();
-      closeModal('editor-studio-modal');
-      showToast('വീഡിയോ ഗാലറിയിൽ ചേർത്തു!');
     };
 
     function extractYouTubeId(url) {
@@ -1979,16 +1795,16 @@
       return match ? match[1] : '';
     }
 
-    // 4. Manage Posts, Delete Writings & Password
     function renderManageList() {
       const list = document.getElementById('manage-posts-list');
       const mediaList = document.getElementById('manage-media-list');
       if (!list) return;
 
-      if (state.articles.length === 0) {
-        list.innerHTML = `<p class="text-xs text-charcoal-800/70">രചനകൾ ഒന്നും ലഭ്യമല്ല.</p>`;
+      const cloudArticles = state.articles.filter(a => a.isCloud);
+      if (cloudArticles.length === 0) {
+        list.innerHTML = `<p class="text-xs text-charcoal-800/70">Firestore-ൽ പുതുതായി ചേർത്ത രചനകൾ ഇല്ല.</p>`;
       } else {
-        list.innerHTML = state.articles.map(item => `
+        list.innerHTML = cloudArticles.map(item => `
           <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-cream-300 text-xs gap-2">
             <div class="truncate pr-2">
               <span class="font-bold text-crimson-600">[${item.category}]</span>
@@ -2004,8 +1820,8 @@
 
       if (mediaList) {
         const customMedia = [
-          ...state.posters.filter(p => p.isCustom).map(p => ({ ...p, col: 'posters', label: 'PDF പോസ്റ്റർ' })),
-          ...state.videos.filter(v => v.isCustom).map(v => ({ ...v, col: 'videos', label: 'വീഡിയോ' }))
+          ...state.posters.filter(p => p.isCloud).map(p => ({ ...p, col: 'posters', label: 'PDF പോസ്റ്റർ' })),
+          ...state.videos.filter(v => v.isCloud).map(v => ({ ...v, col: 'videos', label: 'വീഡിയോ' }))
         ];
         if (customMedia.length === 0) {
           mediaList.innerHTML = `<p class="text-xs text-charcoal-800/70">പുതുതായി ചേർത്ത പോസ്റ്ററുകളോ വീഡിയോകളോ ഇല്ല.</p>`;
@@ -2033,60 +1849,27 @@
         return;
       }
 
-      const target = state.articles.find(a => a.id === articleId);
-      const localItems = loadLocalCollection(STORAGE_KEYS.articles);
-      const matchedLocal = localItems.find(a => a.id === articleId);
-      const remainingLocal = localItems.filter(a => a.id !== articleId);
-      saveLocalCollection(STORAGE_KEYS.articles, remainingLocal);
-
-      state.articles = state.articles.filter(a => a.id !== articleId);
-      if (state.articles.length > 0 && !state.articles.some(a => a.featured)) {
-        state.articles[0].featured = true;
-      }
-
-      if (state.db && state.user) {
-        const firestoreId = (matchedLocal && matchedLocal.cloudId) || (target && target.isCloud ? target.id : null);
-        if (firestoreId) {
-          try {
-            await deleteDoc(doc(state.db, 'btk_articles', firestoreId));
-          } catch (err) {
-            console.warn('Firestore delete error:', err);
-          }
+      if (state.db) {
+        try {
+          await deleteDoc(doc(state.db, 'btk_articles', articleId));
+          showToast('രചന Firestore-ൽ നിന്ന് നീക്കം ചെയ്തു!');
+        } catch (err) {
+          console.error('Firestore delete error:', err);
+          showToast('നീക്കം ചെയ്യുന്നതിൽ പിഴവ്.');
         }
       }
-
-      renderAll();
-      showToast('രചന വിജയകരമായി Delete ചെയ്തു!');
     };
 
     window.deleteCloudItem = async (colName, itemId) => {
-      if (!state.isEditorLoggedIn) return;
-      const storageKey = colName === 'posters' ? STORAGE_KEYS.posters : STORAGE_KEYS.videos;
-      const localItems = loadLocalCollection(storageKey);
-      const matchedLocal = localItems.find(i => i.id === itemId);
-      const remainingLocal = localItems.filter(i => i.id !== itemId);
-      saveLocalCollection(storageKey, remainingLocal);
-
-      if (colName === 'posters') {
-        state.posters = mergeWithDefaults(remainingLocal, DEFAULT_POSTERS);
-        renderPosters();
-      } else if (colName === 'videos') {
-        state.videos = mergeWithDefaults(remainingLocal, DEFAULT_VIDEOS);
-        renderVideos();
+      if (!state.isEditorLoggedIn || !state.db) return;
+      const firestoreCol = colName === 'posters' ? 'btk_posters' : 'btk_videos';
+      try {
+        await deleteDoc(doc(state.db, firestoreCol, itemId));
+        showToast('നീക്കം ചെയ്തു.');
+      } catch (err) {
+        console.error('Delete error:', err);
+        showToast('നീക്കം ചെയ്യുന്നതിൽ പിഴവ്.');
       }
-
-      if (state.db && state.user) {
-        const firestoreId = (matchedLocal && matchedLocal.cloudId) || itemId;
-        const firestoreCol = colName === 'posters' ? 'btk_posters' : 'btk_videos';
-        try {
-          await deleteDoc(doc(state.db, firestoreCol, firestoreId));
-        } catch (err) {
-          console.warn('Delete error:', err);
-        }
-      }
-
-      renderManageList();
-      showToast('നീക്കം ചെയ്തു.');
     };
 
     window.updateEditorPassword = async () => {
@@ -2097,15 +1880,18 @@
       }
       state.editorPassword = newPass;
       localStorage.setItem(STORAGE_KEYS.password, newPass);
-      if (state.db && state.user) {
-        const metaRef = doc(state.db, 'btk_magazine_meta', 'stats');
-        await setDoc(metaRef, { editorPassword: newPass }, { merge: true });
+      if (state.db) {
+        try {
+          const metaRef = doc(state.db, 'btk_magazine_meta', 'stats');
+          await setDoc(metaRef, { editorPassword: newPass }, { merge: true });
+        } catch (err) {
+          console.warn('Password sync error:', err);
+        }
       }
       document.getElementById('new-editor-password').value = '';
       showToast('എഡിറ്റർ പാസ്‌വേഡ് വിജയകരമായി മാറ്റി!');
     };
 
-    // Clipboard & Toast Helpers
     window.copyText = (text, msg) => {
       const temp = document.createElement('textarea');
       temp.value = text;
@@ -2126,7 +1912,6 @@
       }, 3600);
     };
 
-    // Start Application
     window.addEventListener('DOMContentLoaded', () => {
       renderAll();
       initFirebase();
@@ -2134,3 +1919,4 @@
   </script>
 </body>
 </html>
+
