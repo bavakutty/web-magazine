@@ -1095,7 +1095,16 @@
       currentArticle: null,
       db: null,
       user: null,
-      appId: typeof __app_id !== 'undefined' ? __app_id : 'booktalk-kerala-mag'
+      appId: 'booktalk-kerala-mag'
+    };
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBxVEshiyxo4DblNeI3EJ9HBpbAFxQgqIQ",
+      authDomain: "keralatalk.firebaseapp.com",
+      projectId: "keralatalk",
+      storageBucket: "keralatalk.firebasestorage.app",
+      messagingSenderId: "812587522136",
+      appId: "1:812587522136:web:b5bacb0abd089607e3d22d"
     };
 
     const STORAGE_KEYS = {
@@ -1171,11 +1180,10 @@
       renderAll();
 
       try {
-        if (typeof __firebase_config === 'undefined') {
-          return;
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
+        const configToUse = (typeof __firebase_config !== 'undefined' && __firebase_config)
+          ? JSON.parse(__firebase_config)
+          : FIREBASE_CONFIG;
+        const app = initializeApp(configToUse);
         const auth = getAuth(app);
         const db = getFirestore(app);
         state.db = db;
@@ -1190,8 +1198,8 @@
 
         if (!state.user) return;
 
-        // 1. Visitor Counter & Settings Sync starting at 1429
-        const metaRef = doc(db, 'artifacts', state.appId, 'public', 'data', 'magazine_meta', 'stats');
+        // 1. Visitor Counter & Settings Sync starting at 1429 (Dedicated BookTalk Kerala docs)
+        const metaRef = doc(db, 'btk_magazine_meta', 'stats');
         const metaSnap = await getDoc(metaRef);
         if (!metaSnap.exists()) {
           await setDoc(metaRef, { visitors: nextLocalVisitors, editorPassword: state.editorPassword });
@@ -1215,7 +1223,7 @@
         }, (err) => console.error('Meta listener error:', err));
 
         // 2. Sync Published Articles from Firestore & merge with local/defaults
-        const articlesCol = collection(db, 'artifacts', state.appId, 'public', 'data', 'articles');
+        const articlesCol = collection(db, 'btk_articles');
         onSnapshot(articlesCol, (snapshot) => {
           const cloudArticles = [];
           snapshot.forEach((docSnap) => {
@@ -1224,7 +1232,7 @@
           const currentLocal = loadLocalCollection(STORAGE_KEYS.articles);
           const mergedCustom = [...cloudArticles];
           currentLocal.forEach(locItem => {
-            if (!mergedCustom.some(c => c.id === locItem.id)) {
+            if (!mergedCustom.some(c => c.id === locItem.id || (locItem.cloudId && c.id === locItem.cloudId))) {
               mergedCustom.push({ ...locItem, isCustom: true });
             }
           });
@@ -1234,7 +1242,7 @@
         }, (err) => console.error('Articles sync error:', err));
 
         // 3. Sync News & PDF Posters
-        const postersCol = collection(db, 'artifacts', state.appId, 'public', 'data', 'posters');
+        const postersCol = collection(db, 'btk_posters');
         onSnapshot(postersCol, (snapshot) => {
           const cloudPosters = [];
           snapshot.forEach((docSnap) => {
@@ -1243,7 +1251,7 @@
           const currentLocal = loadLocalCollection(STORAGE_KEYS.posters);
           const mergedCustom = [...cloudPosters];
           currentLocal.forEach(locItem => {
-            if (!mergedCustom.some(c => c.id === locItem.id)) {
+            if (!mergedCustom.some(c => c.id === locItem.id || (locItem.cloudId && c.id === locItem.cloudId))) {
               mergedCustom.push({ ...locItem, isCustom: true });
             }
           });
@@ -1254,7 +1262,7 @@
         }, (err) => console.error('Posters sync error:', err));
 
         // 4. Sync Video Gallery
-        const videosCol = collection(db, 'artifacts', state.appId, 'public', 'data', 'videos');
+        const videosCol = collection(db, 'btk_videos');
         onSnapshot(videosCol, (snapshot) => {
           const cloudVideos = [];
           snapshot.forEach((docSnap) => {
@@ -1263,7 +1271,7 @@
           const currentLocal = loadLocalCollection(STORAGE_KEYS.videos);
           const mergedCustom = [...cloudVideos];
           currentLocal.forEach(locItem => {
-            if (!mergedCustom.some(c => c.id === locItem.id)) {
+            if (!mergedCustom.some(c => c.id === locItem.id || (locItem.cloudId && c.id === locItem.cloudId))) {
               mergedCustom.push({ ...locItem, isCustom: true });
             }
           });
@@ -1845,7 +1853,7 @@
 
       if (state.db && state.user) {
         try {
-          const docRef = await addDoc(collection(state.db, 'artifacts', state.appId, 'public', 'data', 'articles'), newArticle);
+          const docRef = await addDoc(collection(state.db, 'btk_articles'), newArticle);
           const syncedLocal = loadLocalCollection(STORAGE_KEYS.articles).map(item =>
             item.id === generatedId ? { ...item, cloudId: docRef.id, isCloud: true } : item
           );
@@ -1894,7 +1902,7 @@
 
       if (state.db && state.user) {
         try {
-          const docRef = await addDoc(collection(state.db, 'artifacts', state.appId, 'public', 'data', 'posters'), newPoster);
+          const docRef = await addDoc(collection(state.db, 'btk_posters'), newPoster);
           const syncedLocal = loadLocalCollection(STORAGE_KEYS.posters).map(item =>
             item.id === generatedId ? { ...item, cloudId: docRef.id, isCloud: true } : item
           );
@@ -1950,7 +1958,7 @@
 
       if (state.db && state.user && newVideo.type !== 'local-video') {
         try {
-          const docRef = await addDoc(collection(state.db, 'artifacts', state.appId, 'public', 'data', 'videos'), newVideo);
+          const docRef = await addDoc(collection(state.db, 'btk_videos'), newVideo);
           const syncedLocal = loadLocalCollection(STORAGE_KEYS.videos).map(item =>
             item.id === generatedId ? { ...item, cloudId: docRef.id, isCloud: true } : item
           );
@@ -2040,7 +2048,7 @@
         const firestoreId = (matchedLocal && matchedLocal.cloudId) || (target && target.isCloud ? target.id : null);
         if (firestoreId) {
           try {
-            await deleteDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'articles', firestoreId));
+            await deleteDoc(doc(state.db, 'btk_articles', firestoreId));
           } catch (err) {
             console.warn('Firestore delete error:', err);
           }
@@ -2069,8 +2077,9 @@
 
       if (state.db && state.user) {
         const firestoreId = (matchedLocal && matchedLocal.cloudId) || itemId;
+        const firestoreCol = colName === 'posters' ? 'btk_posters' : 'btk_videos';
         try {
-          await deleteDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', colName, firestoreId));
+          await deleteDoc(doc(state.db, firestoreCol, firestoreId));
         } catch (err) {
           console.warn('Delete error:', err);
         }
@@ -2089,7 +2098,7 @@
       state.editorPassword = newPass;
       localStorage.setItem(STORAGE_KEYS.password, newPass);
       if (state.db && state.user) {
-        const metaRef = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'magazine_meta', 'stats');
+        const metaRef = doc(state.db, 'btk_magazine_meta', 'stats');
         await setDoc(metaRef, { editorPassword: newPass }, { merge: true });
       }
       document.getElementById('new-editor-password').value = '';
